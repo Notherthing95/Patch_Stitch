@@ -27,7 +27,7 @@ public class EnemyAI : MonoBehaviour
         public string dashStateName = "";
     }
 
-    enum State { Idle, Chase, Windup, Attack, Recover }
+    enum State { Idle, Chase, Windup, Attack, Recover, Stagger }
 
     /// <summary>
     /// ボスから見て、プレイヤーに攻撃が届くサイド
@@ -88,6 +88,19 @@ public class EnemyAI : MonoBehaviour
     ///// ボスの攻撃パターンの総数(いらなくなった)
     ///// </summary>
     //public int amountBossPattern = 4;
+
+    [Tooltip("よろけるアニメーションの名前")]
+    [SerializeField] string staggerStateName = "Stagger";
+
+    /// <summary>
+    /// BossAnimation.bossStateに渡すよろけの番号
+    /// </summary>
+    const int StaggerAnimationState = 6;
+
+    /// <summary>
+    /// よろける最大秒数(保険ですね)
+    /// </summary>
+    const float MaxStaggerTime = 3f;
 
     private NavMeshAgent navMeshAgent;
     private State _state = State.Idle;
@@ -183,6 +196,14 @@ public class EnemyAI : MonoBehaviour
                 if(_timer >= recoverTime)
                 {
                     ChangeState(State.Idle);
+                }
+                break;
+
+            case State.Stagger: // よろけ
+                if (bossAnimation.CheckNormalizedAnimation(staggerStateName) || _timer >= MaxStaggerTime)
+                {
+                    bossAnimation.SetIdle();
+                    ChangeState(State.Recover);
                 }
                 break;
         }
@@ -300,6 +321,17 @@ public class EnemyAI : MonoBehaviour
         Vector3 dir = Player.transform.position - transform.position;   //
         dir.y = 0;                                            // 高さは無視
         return Vector3.Angle(transform.forward, dir) <= faceAngle;
+    }
+
+    /// <summary>
+    /// よろけさせる
+    /// </summary>
+    public void Stagger()
+    {
+        if (_current != null)
+            bossAnimation.SetHitBoxOff(_current.animationState);   // 攻撃の途中なら当たり判定を消す
+        bossAnimation.bossState = StaggerAnimationState;
+        ChangeState(State.Stagger);
     }
 
 }

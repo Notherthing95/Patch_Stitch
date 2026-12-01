@@ -162,7 +162,7 @@ public class PlayerAttackController : MonoBehaviour
             //UŒ‚‚ğ“ü—Í‚µ‚½
             if (_finalAttackAction.WasPressedThisFrame())
             {
-                if (_isInCombat)
+                if (_isInCombat && !isFinalAttacking)
                 {
                     Invoke(nameof(FinalAttack), finalAttackDelayTime);
                     PlayerAnimation.playerState = 7;

@@ -25,6 +25,10 @@ public class EnemyAI : MonoBehaviour
         public float dashSpeed = 0f;
         [Tooltip("前に進むStateの名前。もし空なら、攻撃中はずっと進む（ほぼ突進専用？）")]
         public string dashStateName = "";
+        [Tooltip("出やすさ（近い時）")]
+        public float useThisAttackRateNear = 1f;
+        [Tooltip("出やすさ（遠い時）")]
+        public float useThisAttackRateFar = 1f;
     }
 
     enum State { Idle, Chase, Windup, Attack, Recover, Stagger }

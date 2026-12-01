@@ -115,6 +115,11 @@ public class PlayerAttackController : MonoBehaviour
     float _maxMoveRange;
 
     /// <summary>
+    /// プレイヤーの最小行動範囲
+    /// </summary>
+    public float minMoveRange { get; private set; } = 3f;
+
+    /// <summary>
     /// プレイヤーの行動範囲(糸の距離)
     /// </summary>
     public float moveRange { get; private set; }
@@ -155,7 +160,7 @@ public class PlayerAttackController : MonoBehaviour
         //接地判定
         if (_moveController.IsGround())
         {
-            if (_isInCombat)
+            if (_isInCombat && _moveController.knockBackTimer == -1f)
             {
                 _spring.breakForce = 10000f;
             }
@@ -181,7 +186,7 @@ public class PlayerAttackController : MonoBehaviour
         }
         else
         {
-            if (_isInCombat)
+            if (_isInCombat && _moveController.knockBackTimer >= 0)
             {
                 _spring.breakForce = BreakForceValue;
             }
@@ -233,7 +238,7 @@ public class PlayerAttackController : MonoBehaviour
     /// </summary>
     void OnHit()
     {
-        if (moveRange > 1)
+        if (moveRange >= minMoveRange)
         {
             moveRange -= rangeDecreaseAmount;
             _spring.maxDistance = moveRange;

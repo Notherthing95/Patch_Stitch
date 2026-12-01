@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.UI;
 
 public class EnemyLifeBarController : MonoBehaviour
 {
@@ -15,12 +16,12 @@ public class EnemyLifeBarController : MonoBehaviour
     /// <summary>
     /// 実際のライフ
     /// </summary>
-    [SerializeField] RectTransform lifeBar;
+    [SerializeField] Image lifeBar;
 
     /// <summary>
     /// 攻撃確定前のライフ
     /// </summary>
-    [SerializeField] RectTransform lifePreview;
+    [SerializeField] Image lifePreview;
 
     /// <summary>
     /// 敵の部位とバーをつなぐ線
@@ -37,27 +38,22 @@ public class EnemyLifeBarController : MonoBehaviour
     float _maxLife;
 
     /// <summary>
-    /// lifeBarの最大長さ
+    /// 現在のライフバーの長さ
     /// </summary>
-    float _maxLength;
+    float _fillAmount;
 
     /// <summary>
-    /// 現在のlifeBarのサイズ
+    /// lifePreviewが増えた時に、増える前のlifePreview
     /// </summary>
-    float _width;
+    float _previousFillAmount;
 
     /// <summary>
-    /// lifePreviewが減った時に、減る前のlifePreview
-    /// </summary>
-    float _previousWidth;
-
-    /// <summary>
-    /// lifePreviewが減るのにかかる時間
+    /// lifePreviewが増えるのにかかる時間
     /// </summary>
     const float LifePreviewDuration = 0.17f;
 
     /// <summary>
-    /// lifePreviewが減ってから現在経った時間 0で開始 -1で停止
+    /// lifePreviewが増えてから現在経った時間 0で開始 -1で停止
     /// </summary>
     float _lifePreviewTimer = -1f;
 
@@ -84,9 +80,9 @@ public class EnemyLifeBarController : MonoBehaviour
         _lineRenderer = line.GetComponent<LineRenderer>();
         _maxLife = _bodyInfo.Life;
         _lineRenderer.positionCount = 3;
-        _maxLength = lifeBar.rect.width;
-        _width = _maxLength;
-        _previousWidth = _width;
+        lifePreview.fillAmount = 0;
+        lifeBar.fillAmount = 0;
+        _previousFillAmount = 0;
     }
 
     // Update is called once per frame
@@ -106,7 +102,7 @@ public class EnemyLifeBarController : MonoBehaviour
             if (_previousAttackCount != _bodyInfo.attackCount && _lifePreviewTimer == -1f)
             {
                 _lifePreviewTimer = 0;
-                _width = Mathf.Lerp(_maxLength, 0f, 1 - (_bodyInfo.Life - _bodyInfo.attackCount) / _maxLife);
+                _fillAmount = Mathf.Lerp(0, 1f, 1 - (_bodyInfo.Life - _bodyInfo.attackCount) / _maxLife);
                 _previousAttackCount = _bodyInfo.attackCount;
             }
 
@@ -119,13 +115,13 @@ public class EnemyLifeBarController : MonoBehaviour
         else
         {
             //フィニッシュ攻撃が完了していた際に、lifeBarを短くする
-            if (Mathf.Lerp(_maxLength, 0f, 1 - _bodyInfo.Life / _maxLife) == lifePreview.rect.width)
+            if (Mathf.Lerp(0, 1f, 1 - _bodyInfo.Life / _maxLife) == lifePreview.fillAmount)
             {
-                lifeBar.sizeDelta = lifePreview.sizeDelta;
+                lifeBar.fillAmount = lifePreview.fillAmount;
             }
             else
             {
-                lifePreview.sizeDelta = new Vector2(Mathf.Lerp(_maxLength, 0f, 1 - _bodyInfo.Life / _maxLife), lifePreview.rect.height);
+                lifePreview.fillAmount = Mathf.Lerp(0, 1f, 1 - _bodyInfo.Life / _maxLife);
             }
 
             //糸が切れた後、ShowDurationだけ残す
@@ -169,13 +165,13 @@ public class EnemyLifeBarController : MonoBehaviour
         if (_lifePreviewTimer >= 0)
         {
             _lifePreviewTimer += Time.deltaTime;
-            float temp = Mathf.Lerp(_previousWidth, _width, _lifePreviewTimer / LifePreviewDuration);
-            lifePreview.sizeDelta = new Vector2(temp, lifePreview.rect.height);
+            float temp = Mathf.Lerp(_previousFillAmount, _fillAmount, _lifePreviewTimer / LifePreviewDuration);
+            lifePreview.fillAmount = temp;
             if (_lifePreviewTimer >= LifePreviewDuration)
             {
                 _lifePreviewTimer = -1f;
-                lifePreview.sizeDelta = new Vector2(_width, lifePreview.rect.height);
-                _previousWidth = _width;
+                lifePreview.fillAmount = _fillAmount;
+                _previousFillAmount = _fillAmount;
             }
         }
     }

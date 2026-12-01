@@ -25,6 +25,7 @@ public class BossAnimation : MonoBehaviour
     /// 3:右キック
     /// 4:左キック
     /// 5:突進
+    /// 6:よろけ
     /// </summary>
     [SerializeField] Body[] AnimationBody;
 
@@ -36,6 +37,7 @@ public class BossAnimation : MonoBehaviour
     /// 3:右キック
     /// 4:左キック
     /// 5:突進
+    /// 6:よろけ
     /// </summary>
     public int bossState = 0;
 

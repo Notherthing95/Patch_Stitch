@@ -34,6 +34,9 @@ public class EnemyShake : MonoBehaviour
             transform.localPosition = _basePosition;    // I‚í‚èŸ‘æAŒ³‚ÌˆÊ’u‚É
     }
 
+    /// <summary>
+    /// “G‚ğ—h‚ç‚·
+    /// </summary>
     public void Shake()
     {
         _timer = shakeDuration;

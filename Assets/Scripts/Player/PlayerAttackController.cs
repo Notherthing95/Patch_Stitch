@@ -255,7 +255,12 @@ public class PlayerAttackController : MonoBehaviour
             if(HitStop.instance != null)
             {
                 Animator bearAnimator = _hit.collider.GetComponentInParent<Animator>();
+                EnemyShake shake = _hit.collider.GetComponentInParent<EnemyShake>();
+
                 HitStop.instance.PlayHitStop(HitStop.instance.normalHitStopTime, _playerAnimation.m_Animator, bearAnimator);
+
+                if (shake != null)
+                    shake.Shake();
             }
 
             if (!_isInCombat)
@@ -285,6 +290,10 @@ public class PlayerAttackController : MonoBehaviour
             Animator bearAnimator = _bodyInfo.GetComponentInParent<Animator>();
             HitStop.instance.PlayHitStop(HitStop.instance.finishHitStopTime, _playerAnimation.m_Animator, bearAnimator);
         }
+        
+        EnemyAI enemyAI = _bodyInfo.GetComponentInParent<EnemyAI>();
+        if (enemyAI != null)
+            enemyAI.Stagger();
 
         _bodyInfo = null;
         _combatEnemyName = null;

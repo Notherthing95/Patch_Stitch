@@ -90,6 +90,14 @@ public class PlayerMoveController : MonoBehaviour
     /// </summary>
     float _knockBackTimer = -1f;
 
+    /// <summary>
+    /// 回避時の無敵である状態
+    /// </summary>
+    public bool isInvincible {  get; private set; }
+
+    [Header("回避時の無敵時間")]
+    [SerializeField] float invincibleDuration = 0.1f;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -117,6 +125,7 @@ public class PlayerMoveController : MonoBehaviour
         if (_dodgeAction.WasPressedThisFrame() && _dodgeTimer == -1f && PlayerAnimation.playerState != 7 && _knockBackTimer == -1f)
         {
             _dodgeTimer = 0;
+            isInvincible = true;
         }
     }
 
@@ -124,14 +133,7 @@ public class PlayerMoveController : MonoBehaviour
     {
         _readVector = _moveAction.ReadValue<Vector2>();
 
-        //移動速度の設定
-        SetMoveSpeed();
-
-        //移動する方向ベクトルの計算 回避中は方向転換不可
-        if (_dodgeTimer == -1f)
-        {
-            CalculationMoveVector();
-        }
+        
 
         //接地しているか
         if (IsGround())
@@ -142,6 +144,15 @@ public class PlayerMoveController : MonoBehaviour
             //攻撃中と吹っ飛ばされ中、ライフゼロは移動不可
             if (!_attackController.isAttacking && !_attackController.isFinalAttacking && _knockBackTimer == -1f && !(_playerInfo.PlayerLife == 0))
             {
+                //移動速度の設定
+                SetMoveSpeed();
+
+                //移動する方向ベクトルの計算 回避中は方向転換不可
+                if (_dodgeTimer == -1f)
+                {
+                    CalculationMoveVector();
+                }
+
                 //入力があればプレイヤーを移動させる
                 if (_readVector.magnitude > 0.1f)
                 {
@@ -171,7 +182,7 @@ public class PlayerMoveController : MonoBehaviour
     void SetMoveSpeed()
     {
         // 追加 玉留め, ノックバック中は無視
-        if (PlayerAnimation.playerState == 7 || _knockBackTimer >= 0)
+        if (PlayerAnimation.playerState == 7)
             return;
 
         if (_dodgeTimer >= 0)
@@ -261,10 +272,13 @@ public class PlayerMoveController : MonoBehaviour
     void UpdateDodgeTimer()
     {
         _dodgeTimer += Time.deltaTime;
-
+        if(_dodgeTimer >= invincibleDuration)
+        {
+            isInvincible = false;
+        }
         if (_dodgeTimer >= dodgeDuration)
         {
-            _dodgeTimer = -1;
+            _dodgeTimer = -1f;
         }
     }
 

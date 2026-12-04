@@ -94,11 +94,7 @@ public class PlayerMovementAreaVisualizer : MonoBehaviour
                     _previousMoveRange = _attackController.moveRange;
                 }
 
-                ChangeColor();
-            }
-            else
-            {
-                _previousMoveRange = _attackController.moveRange;
+                ChangeColor(temp);
             }
 
             _areaCircle.transform.position = _attackController.attackPoint.transform.position;
@@ -112,21 +108,21 @@ public class PlayerMovementAreaVisualizer : MonoBehaviour
     /// <summary>
     /// êßå¿ãóó£Ç…âûÇ∂ÇƒÉGÉäÉAÇÃêFÇïœâªÇ≥ÇπÇÈ óŒ->â©->ê‘
     /// </summary>
-    void ChangeColor()
+    /// <param name="range">åªç›ÇÃâ~ÇÃîºåa</param>
+    void ChangeColor(float range)
     {
         if (_attackController.moveRange >= _maxMoveRange / 2)
         {
-            float temp = _maxMoveRange - _attackController.moveRange;
-            float r = Mathf.Lerp(Color.green.r, Color.yellow.r, 1 - (_attackController.moveRange - temp) / _maxMoveRange);
-            float g = Mathf.Lerp(Color.green.g, Color.yellow.g, 1 - (_attackController.moveRange - temp) / _maxMoveRange);
-            float b = Mathf.Lerp(Color.green.b, Color.yellow.b, 1 - (_attackController.moveRange - temp) / _maxMoveRange);
+            float r = Mathf.Lerp(Color.green.r, Color.yellow.r, (_maxMoveRange - range) / (_maxMoveRange / 2));
+            float g = Mathf.Lerp(Color.green.g, Color.yellow.g, (_maxMoveRange - range) / (_maxMoveRange / 2));
+            float b = Mathf.Lerp(Color.green.b, Color.yellow.b, (_maxMoveRange - range) / (_maxMoveRange / 2));
             _decalProjector.material.SetColor("_DecalColor", new Color(r, g, b, AlphaValue));
         }
         else
         {
-            float r = Mathf.Lerp(Color.yellow.r, Color.red.r, 1 - _attackController.moveRange / (_maxMoveRange / 2));
-            float g = Mathf.Lerp(Color.yellow.g, Color.red.g, 1 - _attackController.moveRange / (_maxMoveRange / 2));
-            float b = Mathf.Lerp(Color.yellow.b, Color.red.b, 1 - _attackController.moveRange / (_maxMoveRange / 2));
+            float r = Mathf.Lerp(Color.yellow.r, Color.red.r, (_maxMoveRange / 2 - range) / (_maxMoveRange / 2 - _attackController.minMoveRange));
+            float g = Mathf.Lerp(Color.yellow.g, Color.red.g, (_maxMoveRange / 2 - range) / (_maxMoveRange / 2 - _attackController.minMoveRange));
+            float b = Mathf.Lerp(Color.yellow.b, Color.red.b, (_maxMoveRange / 2 - range) / (_maxMoveRange / 2 - _attackController.minMoveRange));
             _decalProjector.material.SetColor("_DecalColor", new Color(r, g, b, AlphaValue));
         }
     }

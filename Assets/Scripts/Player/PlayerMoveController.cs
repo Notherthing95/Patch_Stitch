@@ -88,7 +88,7 @@ public class PlayerMoveController : MonoBehaviour
     /// <summary>
     /// 吹っ飛ばされ始めてから現在経った時間 0で開始 -1で停止
     /// </summary>
-    float _knockBackTimer = -1f;
+    public float knockBackTimer { get; private set; } = -1f;
 
     /// <summary>
     /// 回避時の無敵である状態
@@ -117,12 +117,12 @@ public class PlayerMoveController : MonoBehaviour
             UpdateDodgeTimer();
         }
         //吹っ飛ばされ状態ならば
-        if (_knockBackTimer >= 0)
+        if (knockBackTimer >= 0)
         {
             UpdateKnockBackTimer();
         }
         //回避が入力されたら
-        if (_dodgeAction.WasPressedThisFrame() && _dodgeTimer == -1f && PlayerAnimation.playerState != 7 && _knockBackTimer == -1f)
+        if (_dodgeAction.WasPressedThisFrame() && _dodgeTimer == -1f && PlayerAnimation.playerState != 7 && knockBackTimer == -1f)
         {
             _dodgeTimer = 0;
             isInvincible = true;
@@ -142,7 +142,7 @@ public class PlayerMoveController : MonoBehaviour
             _playerRigidbody.linearDamping = DampingValue;
 
             //攻撃中と吹っ飛ばされ中、ライフゼロは移動不可
-            if (!_attackController.isAttacking && !_attackController.isFinalAttacking && _knockBackTimer == -1f && !(_playerInfo.PlayerLife == 0))
+            if (!_attackController.isAttacking && !_attackController.isFinalAttacking && knockBackTimer == -1f && !(_playerInfo.PlayerLife == 0))
             {
                 //移動速度の設定
                 SetMoveSpeed();
@@ -164,7 +164,7 @@ public class PlayerMoveController : MonoBehaviour
                 }
             }
 
-            if (_knockBackTimer >= 0)
+            if (knockBackTimer >= 0)
             {
                 UpdateKnockBackTimer();
             }
@@ -263,7 +263,7 @@ public class PlayerMoveController : MonoBehaviour
         _playerRigidbody.AddForce(direction * power, ForceMode.Impulse);
 
         PlayerAnimation.playerState = 9;
-        _knockBackTimer = 0;
+        knockBackTimer = 0;
     }
 
     /// <summary>
@@ -287,11 +287,11 @@ public class PlayerMoveController : MonoBehaviour
     /// </summary>
     void UpdateKnockBackTimer()
     {
-        _knockBackTimer += Time.deltaTime;
+        knockBackTimer += Time.deltaTime;
 
-        if(_knockBackTimer >= KnockBackDuration)
+        if(knockBackTimer >= KnockBackDuration)
         {
-            _knockBackTimer = -1f;
+            knockBackTimer = -1f;
         }
     }
 }

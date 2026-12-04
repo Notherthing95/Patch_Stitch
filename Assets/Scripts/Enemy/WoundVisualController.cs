@@ -1,9 +1,11 @@
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.Rendering.Universal;
 
 public class WoundVisualController : MonoBehaviour
 {
     [SerializeField] DecalProjector[] woundDecals;
+    [SerializeField] GameObject[] cottonObjects;
     BodyInfo _bodyInfo;
 
     /// <summary>
@@ -37,9 +39,29 @@ public class WoundVisualController : MonoBehaviour
     float[] _Height;
 
     /// <summary>
+    /// わたの最大サイズ
+    /// </summary>
+    Vector3[] _maxScale;
+
+    /// <summary>
+    /// わたが小さくなる前のわたのサイズ
+    /// </summary>
+    Vector3[] _previousScale;
+
+    /// <summary>
+    /// 現在のわたのサイズ
+    /// </summary>
+    Vector3[] _scale;
+
+    /// <summary>
     /// 1つの傷あたりのライフ量
     /// </summary>
     float _lifePerWound;
+
+    /// <summary>
+    /// 1つのわたあたりのライフ量
+    /// </summary>
+    float _lifePerCotton;
 
     /// <summary>
     /// 1フレーム前の糸が繋がっているか
@@ -59,7 +81,12 @@ public class WoundVisualController : MonoBehaviour
     /// <summary>
     /// 傷が縮まり始めてから現在経った時間 0で開始 -1で停止
     /// </summary>
-    float _timer = -1f;
+    float _woundTimer = -1f;
+
+    /// <summary>
+    /// わたが小さくなり始めてから現在経った時間 0で開始 -1で停止
+    /// </summary>
+    float _cottonTimer = -1f;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -74,7 +101,17 @@ public class WoundVisualController : MonoBehaviour
             _previousHeight[i] = _maxHeight[i];
         }
         _Height = new float[woundDecals.Length];
+
+        _maxScale = new Vector3[cottonObjects.Length];
+        _previousScale = new Vector3[cottonObjects.Length];
+        for (int i = 0; i < cottonObjects.Length; i++)
+        {
+            _maxScale[i] = cottonObjects[i].transform.localScale;
+            _previousScale[i] = _maxScale[i];
+        }
+        _scale = new Vector3[cottonObjects.Length];
         _lifePerWound = _maxLife / woundDecals.Length;
+        _lifePerCotton = _maxLife / cottonObjects.Length;
     }
 
     // Update is called once per frame
@@ -95,7 +132,16 @@ public class WoundVisualController : MonoBehaviour
                 {
                     _Height[i] = Mathf.Lerp(_maxHeight[i], MinHeight, 1 - (_lifePerWound - ((_bodyInfo.attackCount + _lostLife) - _lifePerWound * (woundDecals.Length - 1 - i))) / _lifePerWound);
                 }
-                _timer = 0;
+
+                for (int i = 0; i < cottonObjects.Length; i++)
+                {
+                    float x = Mathf.Lerp(_maxScale[i].x, 0, 1 - (_lifePerCotton - ((_bodyInfo.attackCount + _lostLife) - _lifePerCotton * (cottonObjects.Length - 1 - i))) / _lifePerCotton);
+                    float y = Mathf.Lerp(_maxScale[i].y, 0, 1 - (_lifePerCotton - ((_bodyInfo.attackCount + _lostLife) - _lifePerCotton * (cottonObjects.Length - 1 - i))) / _lifePerCotton);
+                    float z = Mathf.Lerp(_maxScale[i].z, 0, 1 - (_lifePerCotton - ((_bodyInfo.attackCount + _lostLife) - _lifePerCotton * (cottonObjects.Length - 1 - i))) / _lifePerCotton);
+                    _scale[i] = new Vector3(x, y, z);
+                }
+                _woundTimer = 0;
+                _cottonTimer = 0;
             }
         }
         else if (_isJointPrevious)
@@ -104,7 +150,6 @@ public class WoundVisualController : MonoBehaviour
             for (int i = 0; i < woundDecals.Length; i++)
             {
                 _Height[i] = Mathf.Lerp(_maxHeight[i], MinHeight, 1 - (_lifePerWound - (_lostLife - _lifePerWound * (woundDecals.Length - 1 - i))) / _lifePerWound);
-                _timer = 0;
 
                 //傷のテクスチャの高さが最小になったら傷を消す
                 if (_Height[i] == MinHeight)
@@ -112,6 +157,23 @@ public class WoundVisualController : MonoBehaviour
                     woundDecals[i].gameObject.SetActive(false);
                 }
             }
+
+            //実際に減ったライフにわたのサイズを合わせる
+            for (int i = 0; i < cottonObjects.Length; i++)
+            {
+                float x = Mathf.Lerp(_maxScale[i].x, 0, 1 - (_lifePerCotton - (_lostLife - _lifePerCotton * (cottonObjects.Length - 1 - i))) / _lifePerCotton);
+                float y = Mathf.Lerp(_maxScale[i].y, 0, 1 - (_lifePerCotton - (_lostLife - _lifePerCotton * (cottonObjects.Length - 1 - i))) / _lifePerCotton);
+                float z = Mathf.Lerp(_maxScale[i].z, 0, 1 - (_lifePerCotton - (_lostLife - _lifePerCotton * (cottonObjects.Length - 1 - i))) / _lifePerCotton);
+                _scale[i] = new Vector3(x, y, z);
+
+                //わたのサイズが最小になったらわたを消す
+                if (_scale[i] == Vector3.zero)
+                {
+                    cottonObjects[i].SetActive(false);
+                }
+            }
+            _woundTimer = 0;
+            _cottonTimer = 0;
             _isJointPrevious = false;
             _previousAttackCount = 0;
         }
@@ -119,6 +181,8 @@ public class WoundVisualController : MonoBehaviour
 
         //傷のテクスチャの高さを変更する
         UpdateWoundHeights();
+        //わたのサイズを変更する
+        UpdateCottonScale();
     }
 
     /// <summary>
@@ -126,21 +190,46 @@ public class WoundVisualController : MonoBehaviour
     /// </summary>
     void UpdateWoundHeights()
     {
-        if (_timer >= 0)
+        if (_woundTimer >= 0)
         {
-            _timer += Time.deltaTime;
+            _woundTimer += Time.deltaTime;
 
             for (int i = 0; i < woundDecals.Length; i++)
             {
-                woundDecals[i].size = new Vector3(woundDecals[i].size.x, Mathf.Lerp(_previousHeight[i], _Height[i], _timer / Duration), woundDecals[i].size.z);
+                woundDecals[i].size = new Vector3(woundDecals[i].size.x, Mathf.Lerp(_previousHeight[i], _Height[i], _woundTimer / Duration), woundDecals[i].size.z);
             }
 
-            if (_timer >= Duration)
+            if (_woundTimer >= Duration)
             {
-                _timer = -1f;
+                _woundTimer = -1f;
                 for (int i = 0; i < woundDecals.Length; i++)
                 {
                     _previousHeight[i] = _Height[i];
+                }
+            }
+        }
+    }
+
+    void UpdateCottonScale()
+    {
+        if (_cottonTimer >= 0)
+        {
+            _cottonTimer += Time.deltaTime;
+
+            for (int i = 0; i < cottonObjects.Length; i++)
+            {
+                float x = Mathf.Lerp(_previousScale[i].x, _scale[i].x, _cottonTimer / Duration);
+                float y = Mathf.Lerp(_previousScale[i].y, _scale[i].y, _cottonTimer / Duration);
+                float z = Mathf.Lerp(_previousScale[i].z, _scale[i].z, _cottonTimer / Duration);
+                cottonObjects[i].transform.localScale = new Vector3(x,y,z);
+            }
+
+            if (_cottonTimer >= Duration)
+            {
+                _cottonTimer = -1f;
+                for (int i = 0; i < cottonObjects.Length; i++)
+                {
+                    _previousScale[i] = _scale[i];
                 }
             }
         }

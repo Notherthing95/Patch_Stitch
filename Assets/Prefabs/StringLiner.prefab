@@ -97,13 +97,13 @@ LineRenderer:
   - {x: 9, y: 10, z: 1}
   m_Parameters:
     serializedVersion: 3
-    widthMultiplier: 1
+    widthMultiplier: 0.025
     widthCurve:
       serializedVersion: 2
       m_Curve:
       - serializedVersion: 3
-        time: 0.024390414
-        value: 0.017542243
+        time: 0
+        value: 1
         inSlope: 0
         outSlope: 0
         tangentMode: 0

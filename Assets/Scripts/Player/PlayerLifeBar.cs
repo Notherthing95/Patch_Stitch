@@ -1,8 +1,9 @@
 using UnityEngine;
+using UnityEngine.UI;
 
 public class PlayerLifeBar : MonoBehaviour
 {
-    RectTransform _playerLifeBar;
+    Image _playerLifeBar;
     [SerializeField] PlayerInfo playerInfo;
 
     /// <summary>
@@ -11,19 +12,14 @@ public class PlayerLifeBar : MonoBehaviour
     float _maxLife;
 
     /// <summary>
-    /// 最大の幅
-    /// </summary>
-    float _maxWidth;
-
-    /// <summary>
     /// ライフが減った時の減る前の幅
     /// </summary>
-    float _previousWidth;
+    float _previousFillAmount;
 
     /// <summary>
     /// 現在の幅
     /// </summary>
-    float _width;
+    float _fillAmount;
 
     /// <summary>
     /// 幅が縮まるのにかかる時間
@@ -38,38 +34,36 @@ public class PlayerLifeBar : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        _playerLifeBar = GetComponent<RectTransform>();
+        _playerLifeBar = GetComponent<Image>();
         _maxLife = playerInfo.PlayerLife;
-        _maxWidth = _playerLifeBar.rect.width;
-        _previousWidth = _maxWidth;
+        _previousFillAmount = 1f;
     }
 
     // Update is called once per frame
     void Update()
     {
         //ライフが減った時
-        if (_previousWidth != playerInfo.PlayerLife && _timer == -1f)
+        if (_previousFillAmount != playerInfo.PlayerLife && _timer == -1f)
         {
-            _width = Mathf.Lerp(0, _maxWidth, playerInfo.PlayerLife / _maxLife);
+            _fillAmount = Mathf.Lerp(0, 1f, playerInfo.PlayerLife / _maxLife);
             _timer = 0;
         }
 
         //実際の幅変更
-        UpdateWidth();
+        UpdateFillAmount();
     }
 
-    void UpdateWidth()
+    void UpdateFillAmount()
     {
         if (_timer >= 0)
         {
             _timer += Time.deltaTime;
-            float temp = Mathf.Lerp(_previousWidth, _width, _timer / Duration);
-            _playerLifeBar.sizeDelta = new Vector2(temp, _playerLifeBar.rect.height);
+            _playerLifeBar.fillAmount = Mathf.Lerp(_previousFillAmount, _fillAmount, _timer / Duration);
             if (_timer >= Duration)
             {
                 _timer = -1f;
-                _previousWidth = _width;
-                _playerLifeBar.sizeDelta = new Vector2(_width, _playerLifeBar.rect.height);
+                _previousFillAmount = _fillAmount;
+                _playerLifeBar.fillAmount = _fillAmount;
             }
         }
     }

@@ -1,40 +1,45 @@
-using System.Collections.Generic;
+ï»¿using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.AI;
 
 public class EnemyAI : MonoBehaviour
 {
     /// <summary>
-    /// ƒ{ƒX‚ÌUŒ‚1‚Â•ª‚Ìİ’è
+    /// ãƒœã‚¹ã®æ”»æ’ƒ1ã¤åˆ†ã®è¨­å®š
     /// </summary>
     [System.Serializable]
     public class BossAttack
     {
-        public string name = "‰Eƒpƒ“ƒ`";
-        [Tooltip("BossAnimation.bossState‚É“n‚·”Ô† 1:‰Eƒpƒ“ƒ` 2: ¶ƒpƒ“ƒ`")]
+        public string name = "å³ãƒ‘ãƒ³ãƒ";
+        [Tooltip("BossAnimation.bossStateã«æ¸¡ã™ç•ªå· 1:å³ãƒ‘ãƒ³ãƒ 2: å·¦ãƒ‘ãƒ³ãƒ")]
         public int animationState = 1;
-        [Tooltip("Animator‚ÌState–¼iI—¹”»’è—pj")]
+        [Tooltip("Animatorã®Stateåï¼ˆçµ‚äº†åˆ¤å®šç”¨ï¼‰")]
         public string stateName = "Punch_Right";
-        [Tooltip("ƒ{ƒX‘¤‚©‚çŒ©‚ÄA‚±‚ÌUŒ‚‚ªƒvƒŒƒCƒ„[‚É“Í‚­ƒTƒCƒh")]
+        [Tooltip("ãƒœã‚¹å´ã‹ã‚‰è¦‹ã¦ã€ã“ã®æ”»æ’ƒãŒãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã«å±Šãã‚µã‚¤ãƒ‰")]
         public AttackSide side = AttackSide.Any;
-        [Tooltip("‚±‚ÌUŒ‚‚Ég‚¤•”ˆÊB‘S•”¡‚é‚Æg‚í‚È‚­‚È‚é")]
+        [Tooltip("ã“ã®æ”»æ’ƒã«ä½¿ã†éƒ¨ä½ã€‚å…¨éƒ¨æ²»ã‚‹ã¨ä½¿ã‚ãªããªã‚‹")]
         public BodyInfo[] parts;
-        [Tooltip("‚±‚Ì‹——£ˆÈ“à‚È‚çg‚¤")]
+        [Tooltip("ã“ã®è·é›¢ä»¥å†…ãªã‚‰ä½¿ã†")]
         public float range = 5f;
-        [Tooltip("“Ëi‚È‚Ç‘O‚Éi‚ŞUŒ‚‚¾‚¯ 0 ‚æ‚è‘å‚«‚­‚·‚é")]
+        [Tooltip("çªé€²ãªã©å‰ã«é€²ã‚€æ”»æ’ƒã ã‘ 0 ã‚ˆã‚Šå¤§ããã™ã‚‹")]
         public float dashSpeed = 0f;
-        [Tooltip("‘O‚Éi‚ŞState‚Ì–¼‘OB‚à‚µ‹ó‚È‚çAUŒ‚’†‚Í‚¸‚Á‚Æi‚Şi‚Ù‚Ú“Ëiê—pHj")]
+        [Tooltip("å‰ã«é€²ã‚€Stateã®åå‰ã€‚ã‚‚ã—ç©ºãªã‚‰ã€æ”»æ’ƒä¸­ã¯ãšã£ã¨é€²ã‚€ï¼ˆã»ã¼çªé€²å°‚ç”¨ï¼Ÿï¼‰")]
         public string dashStateName = "";
-        [Tooltip("o‚â‚·‚³i‹ß‚¢j")]
-        public float useThisAttackRateNear = 1f;
-        [Tooltip("o‚â‚·‚³i‰“‚¢j")]
-        public float useThisAttackRateFar = 1f;
+        [Tooltip("ã‚¯ãƒ¼ãƒ«ãƒ€ã‚¦ãƒ³ç§’æ•°")]
+        public float cooldown = 0f;
+        [Tooltip("ã‚³ãƒ³ãƒœã®éš›ã€ã‚¢ãƒ‹ãƒ¡ãƒ¼ã‚·ãƒ§ãƒ³ã®ã©ã“ã§æ¬¡ã®ãƒ¢ãƒ¼ã‚·ãƒ§ãƒ³ã¸ç§»è¡Œã™ã‚‹ã‹ã€‚0~1")]
+        [Range(0f, 1f)] public float comboExitTime = 1f;
+
+        /// <summary>
+        /// æ¬¡ã«ä½¿ãˆã‚‹ã‚ˆã†ã«ãªã‚‹æ™‚åˆ»
+        /// </summary>
+        [System.NonSerialized] public float readyTime = 0f;
     }
 
     enum State { Idle, Chase, Windup, Attack, Recover, Stagger }
 
     /// <summary>
-    /// ƒ{ƒX‚©‚çŒ©‚ÄAƒvƒŒƒCƒ„[‚ÉUŒ‚‚ª“Í‚­ƒTƒCƒh
+    /// ãƒœã‚¹ã‹ã‚‰è¦‹ã¦ã€ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã«æ”»æ’ƒãŒå±Šãã‚µã‚¤ãƒ‰
     /// </summary>
     public enum AttackSide { Any, Left, Right }
 
@@ -44,65 +49,64 @@ public class EnemyAI : MonoBehaviour
     public float enemySpeed = 20.0f;
     private bool _isAttacking;
 
+    [Tooltip("ä½¿ã†æ”»æ’ƒãƒ‘ã‚¿ãƒ¼ãƒ³ ã‚‚ã—ç©ºãªã‚‰1ç™ºãšã¤é¸ã¶")]
+    [SerializeField] BossPattern patternSet;
+
     /// <summary>
-    /// —\”õ“®ì•b”
+    /// ä»Šå‡ºã—ã¦ã„ã‚‹ãƒ‘ã‚¿ãƒ¼ãƒ³ã¨ã€ãã®ä½•ç™ºç›®ã‹ï¼ˆ0 = 1ç™ºç›®ï¼‰
     /// </summary>
-    [Tooltip("—\”õ“®ì•b”")][SerializeField] float windUpTime = 0.5f;
+    BossPattern.BossPatternClass _currentPattern;
+    int _patternStep;
 
     /// <summary>
-    /// UŒ‚Œã‚ÌŒ„
+    /// äºˆå‚™å‹•ä½œç§’æ•°
     /// </summary>
-    [Tooltip("UŒ‚Œã‚ÌŒ„")][SerializeField] float recoverTime = 1.0f;
-
-    [Tooltip("UŒ‚‚É‚©‚©‚éÅ‘å‚Ì•b”(•ÛŒ¯)")] public const float MaxAttackTime = 7.0f;
+    [Tooltip("äºˆå‚™å‹•ä½œç§’æ•°")][SerializeField] float windUpTime = 0.5f;
+    [Tooltip("ã‚³ãƒ³ãƒœä¸­(2ã¤ç›®ã®æ”»æ’ƒä»¥é™)ã®äºˆå‚™å‹•ä½œã«ã‹ã‹ã‚‹ç§’æ•°")]
+    [SerializeField] float comboWindUpTime = 0.3f;
 
     /// <summary>
-    /// ƒvƒŒƒCƒ„[‚Æƒ{ƒX‚Ì‹——£
+    /// æ”»æ’ƒå¾Œã®éš™
+    /// </summary>
+    [Tooltip("æ”»æ’ƒå¾Œã®éš™")][SerializeField] float recoverTime = 1.0f;
+
+    [Tooltip("æ”»æ’ƒã«ã‹ã‹ã‚‹æœ€å¤§ã®ç§’æ•°(ä¿é™º)")] public const float MaxAttackTime = 7.0f;
+
+    /// <summary>
+    /// ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã¨ãƒœã‚¹ã®è·é›¢
     /// </summary>
     public float distance = 0;
 
     /// <summary>
-    /// ƒ{ƒX‚ªƒAƒ^ƒbƒN‚ğn‚ß‚éƒvƒŒƒCƒ„[‚Æ‚Ì‹——£
+    /// ãƒœã‚¹ãŒã‚¢ã‚¿ãƒƒã‚¯ã‚’å§‹ã‚ã‚‹ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã¨ã®è·é›¢
     /// </summary>
-    [Header("ƒ{ƒX‚ÌUŒ‚”ÍˆÍ")]public float attackRange = 10;
+    [Header("ãƒœã‚¹ã®æ”»æ’ƒç¯„å›²")] public float attackRange = 10;
 
     /// <summary>
-    /// ƒ{ƒX‚ªƒvƒŒƒCƒ„[‚ÖˆÚ“®‚ğn‚ß‚é‹——£
+    /// ãƒœã‚¹ãŒãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã¸ç§»å‹•ã‚’å§‹ã‚ã‚‹è·é›¢
     /// </summary>
-    [Header("ƒ{ƒX‚ªƒvƒŒƒCƒ„[‚ÖˆÚ“®‚ğn‚ß‚é‹——£")]public float trackPlayerRange = 50;
+    [Header("ãƒœã‚¹ãŒãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã¸ç§»å‹•ã‚’å§‹ã‚ã‚‹è·é›¢")] public float trackPlayerRange = 50;
 
-    [Tooltip("ƒvƒŒƒCƒ„[‚ÉUŒ‚‚ğn‚ß‚é‚Ü‚Å‚ÌŠp“x")]
+    [Tooltip("ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã«æ”»æ’ƒã‚’å§‹ã‚ã‚‹ã¾ã§ã®è§’åº¦")]
     [SerializeField] float faceAngle = 15f;
 
-    [Tooltip("Œü‚«Ø‚ê‚È‚©‚Á‚½‚ç‚±‚Ì•b”‚ÅUŒ‚‚ÖˆÚs‚·‚é")] public const float MaxWindUpTime = 1.5f;
+    [Tooltip("å‘ãåˆ‡ã‚Œãªã‹ã£ãŸã‚‰ã“ã®ç§’æ•°ã§æ”»æ’ƒã¸ç§»è¡Œã™ã‚‹")] public const float MaxWindUpTime = 1.5f;
 
     /// <summary>
-    /// “ñæ‚µ‚½Player‚Ìx,zÀ•W‚ÌˆÓ
+    /// äºŒä¹—ã—ãŸPlayerã®x,zåº§æ¨™ã®æ„
     /// </summary>
     float distanceX, distanceZ;
 
-    ///// <summary>
-    ///// ƒ{ƒX‚ÌUŒ‚ƒpƒ^[ƒ“
-    ///// 1:‰E’@‚«‚Â‚¯ƒpƒ“ƒ`
-    ///// 2.¶’@‚«‚Â‚¯ƒpƒ“ƒ`
-    ///// </summary>
-    //private int _bossPattern = 1;
-
-    ///// <summary>
-    ///// ƒ{ƒX‚ÌUŒ‚ƒpƒ^[ƒ“‚Ì‘”(‚¢‚ç‚È‚­‚È‚Á‚½)
-    ///// </summary>
-    //public int amountBossPattern = 4;
-
-    [Tooltip("‚æ‚ë‚¯‚éƒAƒjƒ[ƒVƒ‡ƒ“‚Ì–¼‘O")]
+    [Tooltip("ã‚ˆã‚ã‘ã‚‹ã‚¢ãƒ‹ãƒ¡ãƒ¼ã‚·ãƒ§ãƒ³ã®åå‰")]
     [SerializeField] string staggerStateName = "Stagger";
 
     /// <summary>
-    /// BossAnimation.bossState‚É“n‚·‚æ‚ë‚¯‚Ì”Ô†
+    /// BossAnimation.bossStateã«æ¸¡ã™ã‚ˆã‚ã‘ã®ç•ªå·
     /// </summary>
     const int StaggerAnimationState = 6;
 
     /// <summary>
-    /// ‚æ‚ë‚¯‚éÅ‘å•b”(•ÛŒ¯‚Å‚·‚Ë)
+    /// ã‚ˆã‚ã‘ã‚‹æœ€å¤§ç§’æ•°(ä¿é™ºã§ã™ã­)
     /// </summary>
     const float MaxStaggerTime = 3f;
 
@@ -117,6 +121,15 @@ public class EnemyAI : MonoBehaviour
         navMeshAgent = this.gameObject.GetComponent<NavMeshAgent>();
         if (Player == null)
             Player = GameObject.FindWithTag("Player");
+
+        // åå‰ã®æ‰“ã¡é–“é•ã„ãƒã‚§ãƒƒã‚¯
+        if (patternSet != null)
+        {
+            foreach (BossPattern.BossPatternClass pattern in patternSet.patterns)
+                foreach (string attackName in pattern.attackNames)
+                    if (FindAttack(attackName) == null)
+                        Debug.LogWarning($"ãƒ‘ã‚¿ãƒ¼ãƒ³ã€Œ{pattern.name}ã€ã®æ”»æ’ƒã€Œ{attackName}ã€ãŒ Attacks ã«ã‚ã‚Šã¾ã›ã‚“");
+        }
     }
 
     // Update is called once per frame
@@ -124,26 +137,26 @@ public class EnemyAI : MonoBehaviour
     {
 
 
-        // ‹——£‚ÌXV
+        // è·é›¢ã®æ›´æ–°
         distanceX = Mathf.Abs(Player.transform.position.x - gameObject.transform.position.x);
         distanceZ = Mathf.Abs(Player.transform.position.z - gameObject.transform.position.z);
         distance = Mathf.Sqrt(Mathf.Pow(distanceX, 2) + Mathf.Pow(distanceZ, 2));
 
-        // Œ»“_‚Ìó‘Ô‚©‚ç‚Ç‚ê‚­‚ç‚¢Œo‰ß‚µ‚½‚©‚ÌŒvZ
+        // ç¾æ™‚ç‚¹ã®çŠ¶æ…‹ã‹ã‚‰ã©ã‚Œãã‚‰ã„çµŒéã—ãŸã‹ã®è¨ˆç®—
         _timer += Time.deltaTime;
 
 
 
         switch (_state)
         {
-            case State.Idle: // ’Êí
-                if(distance < trackPlayerRange) 
+            case State.Idle: // é€šå¸¸
+                if (distance < trackPlayerRange)
                 {
                     ChangeState(State.Chase);
                 }
                 break;
 
-            case State.Chase: // ’ÇÕ
+            case State.Chase: // è¿½è·¡
                 if (distance >= trackPlayerRange)
                 {
                     bossAnimation.SetIdle();
@@ -151,8 +164,20 @@ public class EnemyAI : MonoBehaviour
                 }
                 else
                 {
-                    _current = ChooseAttack(distance);  // UŒ‚‚ğ‘I‚Ô
-                    if(_current != null)
+                    // ãƒ‘ã‚¿ãƒ¼ãƒ³ã‚’é¸ã¶ï¼ˆé›£æ˜“åº¦ãƒ•ã‚¡ã‚¤ãƒ«ãŒç„¡ã‘ã‚Œã°ã€ä»Šã¾ã§é€šã‚Š1ç™ºé¸ã¶ï¼‰
+                    if (patternSet != null)
+                    {
+                        _currentPattern = ChoosePattern(distance);
+                        // if (_currentPattern != null) Debug.Log("ãƒ‘ã‚¿ãƒ¼ãƒ³ï¼š" + _currentPattern.name);   // é¸ã‚“ã ãƒ‘ã‚¿ãƒ¼ãƒ³ã®ç¢ºèªç”¨
+                        _patternStep = 0;
+                        _current = (_currentPattern != null) ? FindAttack(_currentPattern.attackNames[0]) : null;
+                    }
+                    else
+                    {
+                        _current = ChooseAttack(distance);
+                    }
+
+                    if (_current != null)
                     {
                         bossAnimation.SetIdle();
                         ChangeState(State.Windup);
@@ -164,46 +189,82 @@ public class EnemyAI : MonoBehaviour
                         navMeshAgent.SetDestination(Player.transform.position);
                     }
                 }
-                    break;
+                break;
 
-            case State.Windup: // —\”õ“®ì
+            case State.Windup: // äºˆå‚™å‹•ä½œ
+
                 FacePlayer();
-                if((_timer >= windUpTime && IsFacingPlayer()) || _timer >= MaxWindUpTime)
+
+                // ã‚³ãƒ³ãƒœã®2ç™ºç›®ä»¥é™ã®äºˆå‚™å‹•ä½œã‚’çŸ­ãã™ã‚‹
+                float wait = 0;
+                if (_patternStep > 0)
+                    wait = comboWindUpTime;
+                else 
+                    wait = windUpTime;
+
+                if ((_timer >= wait && IsFacingPlayer()) || _timer >= MaxWindUpTime)
                 {
                     bossAnimation.bossState = _current.animationState;
+                    _current.readyTime = Time.time + _current.cooldown;   // â†è¿½åŠ 
                     ChangeState(State.Attack);
                 }
                 break;
 
-            case State.Attack: // UŒ‚
+            case State.Attack: // æ”»æ’ƒ
 
-                // “ËiUŒ‚‚ÌˆÚ“®
+                // çªé€²æ”»æ’ƒã®ç§»å‹•
                 if (_current.dashSpeed > 0)
                 {
-                    // i‚ŞƒXƒe[ƒg‚Ìw’è‚ª–³‚¢‚©Aw’è‚µ‚½ƒXƒe[ƒg‚ğÄ¶’†‚Ì‚Æ‚«‚¾‚¯i‚Ş
+                    // é€²ã‚€ã‚¹ãƒ†ãƒ¼ãƒˆã®æŒ‡å®šãŒç„¡ã„ã‹ã€æŒ‡å®šã—ãŸã‚¹ãƒ†ãƒ¼ãƒˆã‚’å†ç”Ÿä¸­ã®ã¨ãã ã‘é€²ã‚€
                     if (string.IsNullOrEmpty(_current.dashStateName) || bossAnimation.IsPlaying(_current.dashStateName))
                     {
                         navMeshAgent.Move(transform.forward * _current.dashSpeed * Time.deltaTime);
                     }
                 }
 
-                // ƒAƒjƒ[ƒVƒ‡ƒ“I—¹Œã‚ÉRecover‚ÖˆÚs
+                // ã‚¢ãƒ‹ãƒ¡ãƒ¼ã‚·ãƒ§ãƒ³çµ‚äº†å¾Œã«Recoverã¸ç§»è¡Œ
                 if (bossAnimation.CheckNormalizedAnimation(_current.stateName) || _timer >= MaxAttackTime)
                 {
-                    bossAnimation.SetHitBoxOff(_current.animationState);
-                    bossAnimation.SetIdle();
-                    ChangeState(State.Recover);
+                    // æ¬¡ã®ã‚¢ãƒ‹ãƒ¡ãƒ¼ã‚·ãƒ§ãƒ³ãŒã‚ã‚‹ã‹ç¢ºèªã—ã€ã‚ã‚Œã°æ—©ã‚ã«åˆ‡ã‚Šä¸Šã’ã‚‹
+                    BossAttack next = PeekNextAttack();
+                    float endTime;
+                    if (next != null)
+                        endTime = _current.comboExitTime;   // é€”ä¸­ã§åˆ‡ã‚Šä¸Šã’ã‚‹
+                    else
+                        endTime = 1f;                       // æœ€å¾Œã¾ã§
+
+                    if (bossAnimation.IsPlayedPast(_current.stateName, endTime) || _timer >= MaxAttackTime)
+                    {
+                        bossAnimation.SetHitBoxOff(_current.animationState);
+                        bossAnimation.SetIdle();
+
+                        if (next != null)
+                        {
+                            _patternStep++;
+                            _current = next;
+                            ChangeState(State.Windup);
+                        }
+                        else
+                        {
+                            ChangeState(State.Recover);
+                        }
+                    }
                 }
                 break;
 
-            case State.Recover: // Œ„‚ÌŠÔ
-                if(_timer >= recoverTime)
+            case State.Recover: // éš™
+                // ãƒ‘ã‚¿ãƒ¼ãƒ³ã«å€‹åˆ¥ã®éš™ãŒã‚ã‚Œã°ãã‚Œã‚’ä½¿ã†ã€‚ç„¡ã‘ã‚Œã°recoverTime
+                float recover = recoverTime;
+                if (_currentPattern != null && _currentPattern.recoverTime >= 0f)
+                    recover = _currentPattern.recoverTime;
+
+                if (_timer >= recover)
                 {
                     ChangeState(State.Idle);
                 }
                 break;
 
-            case State.Stagger: // ‚æ‚ë‚¯
+            case State.Stagger: // ã‚ˆã‚ã‘
                 if (bossAnimation.CheckNormalizedAnimation(staggerStateName) || _timer >= MaxStaggerTime)
                 {
                     bossAnimation.SetIdle();
@@ -212,51 +273,28 @@ public class EnemyAI : MonoBehaviour
                 break;
         }
 
-    //    // Idle‚É–ß‚·
-    //    if (bossAnimation.bossState != 0 &&
-    //        (bossAnimation.CheckNormalizedAnimation("Punch_Right") || bossAnimation.CheckNormalizedAnimation("Punch_Left")))
-    //    {
-    //        bossAnimation.SetIdle();
-    //    }
-
-        
-
-    //    // ÀÛ‚ÉIdle‚É–ß‚èI‚í‚é‚Ü‚Å‚ÍUŒ‚’†ˆµ‚¢
-    //    _isAttacking = !(bossAnimation.bossState == 0 && bossAnimation.IsIdle());
-
-    //    if (distance < attackRange && !_isAttacking)
-    //    {
-    //        bossAnimation.bossState = _bossPattern;
-    //        _bossPattern = (_bossPattern == 1) ? 2 : 1;   // UŒ‚ŠJn‚Éƒpƒ^[ƒ“Ø‚è‘Ö‚¦
-    //        _isAttacking = true;
-    //    }
-    //    else if (distance < trackPlayerRange && !_isAttacking)
-    //    {
-    //        navMeshAgent.destination = Player.transform.position;
-    //    }
-
     }
 
     /// <summary>
-    /// ó‘Ô‚ğØ‚è‘Ö‚¦‚é
+    /// çŠ¶æ…‹ã‚’åˆ‡ã‚Šæ›¿ãˆã‚‹
     /// </summary>
     void ChangeState(State next)
     {
         _state = next;
         _timer = 0f;
-        navMeshAgent.isStopped = true; // ‚±‚ê‚ª–³‚¢‚ÆUŒ‚’†‚É~‚Ü‚ç‚È‚¢
+        navMeshAgent.isStopped = true; // ã“ã‚ŒãŒç„¡ã„ã¨æ”»æ’ƒä¸­ã«æ­¢ã¾ã‚‰ãªã„
     }
 
     bool IsAllRepaired(BossAttack attack)
     {
-        if(attack.parts == null || attack.parts.Length == 0)
+        if (attack.parts == null || attack.parts.Length == 0)
         {
             return false;
         }
 
-        foreach(BodyInfo part in attack.parts)
+        foreach (BodyInfo part in attack.parts)
         {
-            if(part.isRepaired == false)
+            if (part.isRepaired == false)
             {
                 return false;
             }
@@ -274,10 +312,10 @@ public class EnemyAI : MonoBehaviour
         else
             playerSide = AttackSide.Left;
 
-        List<BossAttack> usable = new List<BossAttack>();       // g‚¦‚éUŒ‚
-        List<BossAttack> preferred = new List<BossAttack>();    // ƒvƒŒƒCƒ„[‚Ì‚¢‚é‘¤‚ÌUŒ‚
+        List<BossAttack> usable = new List<BossAttack>();       // ä½¿ãˆã‚‹æ”»æ’ƒ
+        List<BossAttack> preferred = new List<BossAttack>();    // ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã®ã„ã‚‹å´ã®æ”»æ’ƒ
 
-        foreach(BossAttack attack in attacks)
+        foreach (BossAttack attack in attacks)
         {
             if (distance > attack.range)
                 continue;
@@ -297,7 +335,7 @@ public class EnemyAI : MonoBehaviour
         else
             pool = usable;
 
-        if(pool.Count == 0)
+        if (pool.Count == 0)
         {
             return null;
         }
@@ -307,13 +345,113 @@ public class EnemyAI : MonoBehaviour
     }
 
     /// <summary>
-    /// ­‚µ‚¸‚ÂƒvƒŒƒCƒ„[‚Ì•ûŠp‚ğŒü‚­
+    /// åå‰ã‹ã‚‰æ”»æ’ƒã‚’æ¢ã™ï¼ˆè¦‹ã¤ã‹ã‚‰ãªã‘ã‚Œã° nullï¼‰
     /// </summary>
-   void FacePlayer()
+    BossAttack FindAttack(string attackName)
+    {
+        foreach (BossAttack attack in attacks)
+            if (attack.name == attackName)
+                return attack;
+        return null;
+    }
+
+    /// <summary>
+    /// ãã®æ”»æ’ƒãƒ‘ã‚¿ãƒ¼ãƒ³ã®æ¬¡ã®æ”»æ’ƒã‚’è¦‹ã‚‹
+    /// </summary>
+    BossAttack PeekNextAttack()
+    {
+        if (_currentPattern == null)
+            return null;
+
+        int nextStep = _patternStep + 1;
+        if (nextStep >= _currentPattern.attackNames.Length)   // ã‚‚ã†ç¶šããŒç„¡ã„
+            return null;
+
+        BossAttack next = FindAttack(_currentPattern.attackNames[nextStep]);
+        if (next == null || IsAllRepaired(next))               // åå‰é•ã„ãƒ»éƒ¨ä½ãŒç›´ã£ãŸ
+            return null;
+
+        return next;
+    }
+
+
+    /// <summary>
+    /// ãã®ãƒ‘ã‚¿ãƒ¼ãƒ³ã‚’ä»Šä½¿ãˆã‚‹ã‹
+    /// </summary>
+    bool CanUsePattern(BossPattern.BossPatternClass pattern, float distance)
+    {
+        if (pattern.attackNames == null || pattern.attackNames.Length == 0)
+            return false;
+
+        BossAttack first = FindAttack(pattern.attackNames[0]);
+        if (first == null || distance > first.range)   // 1ç™ºç›®ãŒå±Šã‹ãªã„å ´åˆ
+            return false;
+
+        foreach (string attackName in pattern.attackNames)
+        {
+            BossAttack attack = FindAttack(attackName);
+            if (attack == null) return false;               // åå‰ã®æ‰“ã¡é–“é•ã„ãƒƒã‚¹
+            if (IsAllRepaired(attack)) return false;        // éƒ¨ä½ãŒç›´ã£ã¦ã„ã‚‹
+            if (Time.time < attack.readyTime) return false; // ã‚¯ãƒ¼ãƒ«ãƒ€ã‚¦ãƒ³ä¸­
+        }
+        return true;
+    }
+
+    /// <summary>
+    /// ä½¿ãˆã‚‹ãƒ‘ã‚¿ãƒ¼ãƒ³ã®ä¸­ã‹ã‚‰ã€è·é›¢ã«å¿œã˜ãŸé‡ã¿ã§1ã¤é¸ã¶
+    /// </summary>
+    BossPattern.BossPatternClass ChoosePattern(float distance)
+    {
+        // ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ãŒãƒœã‚¹ã®å³ã«ã„ã‚‹ã‹å·¦ã«ã„ã‚‹ã‹
+        Vector3 local = transform.InverseTransformPoint(Player.transform.position);
+        AttackSide playerSide = (local.x >= 0) ? AttackSide.Right : AttackSide.Left;
+
+        List<BossPattern.BossPatternClass> usable = new List<BossPattern.BossPatternClass>();
+        List<BossPattern.BossPatternClass> preferred = new List<BossPattern.BossPatternClass>();
+
+        foreach (BossPattern.BossPatternClass pattern in patternSet.patterns)
+        {
+            if (!CanUsePattern(pattern, distance))
+                continue;
+            usable.Add(pattern);
+
+            AttackSide side = FindAttack(pattern.attackNames[0]).side;   // 1ç™ºç›®ã®å‘ãã§åˆ¤æ–­
+            if (side == playerSide || side == AttackSide.Any)
+                preferred.Add(pattern);
+        }
+
+        List<BossPattern.BossPatternClass> pool = (preferred.Count > 0) ? preferred : usable;
+        if (pool.Count == 0)
+            return null;
+
+        // é‡ã¿ä»˜ãã®ãã˜å¼•ã
+        bool isNear = distance <= patternSet.nearDistance;
+        float total = 0f;
+        foreach (BossPattern.BossPatternClass pattern in pool)
+            total += isNear ? pattern.nearWeight : pattern.farWeight;
+
+        if (total <= 0f)
+            return pool[Random.Range(0, pool.Count)];
+
+        float r = Random.Range(0f, total);
+        foreach (BossPattern.BossPatternClass pattern in pool)
+        {
+            r -= isNear ? pattern.nearWeight : pattern.farWeight;
+            if (r < 0f)
+                return pattern;
+        }
+        return pool[pool.Count - 1];
+    }
+    
+
+    /// <summary>
+    /// å°‘ã—ãšã¤ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã®æ–¹è§’ã‚’å‘ã
+    /// </summary>
+    void FacePlayer()
     {
         Vector3 direction = Player.transform.position - transform.position;
         direction.y = 0;
-        if (direction.magnitude < 0.1f) // ‘å‘Ì“¯‚¶ˆÊ’u‚ÅŒü‚«‚ªŒˆ‚Ü‚Á‚Ä‚È‚©‚Á‚½‚ç‰½‚à‚µ‚È‚¢
+        if (direction.magnitude < 0.1f) // å¤§ä½“åŒã˜ä½ç½®ã§å‘ããŒæ±ºã¾ã£ã¦ãªã‹ã£ãŸã‚‰ä½•ã‚‚ã—ãªã„
             return;
 
         Quaternion target = Quaternion.LookRotation(direction);
@@ -322,18 +460,20 @@ public class EnemyAI : MonoBehaviour
 
     bool IsFacingPlayer()
     {
-        Vector3 dir = Player.transform.position - transform.position;   //
-        dir.y = 0;                                            // ‚‚³‚Í–³‹
+        Vector3 dir = Player.transform.position - transform.position;
+        dir.y = 0;
         return Vector3.Angle(transform.forward, dir) <= faceAngle;
     }
 
     /// <summary>
-    /// ‚æ‚ë‚¯‚³‚¹‚é
+    /// ã‚ˆã‚ã‘ã•ã›ã‚‹
     /// </summary>
     public void Stagger()
     {
+        _currentPattern = null;
+
         if (_current != null)
-            bossAnimation.SetHitBoxOff(_current.animationState);   // UŒ‚‚Ì“r’†‚È‚ç“–‚½‚è”»’è‚ğÁ‚·
+            bossAnimation.SetHitBoxOff(_current.animationState);   // æ”»æ’ƒã®é€”ä¸­ãªã‚‰å½“ãŸã‚Šåˆ¤å®šã‚’æ¶ˆã™
         bossAnimation.bossState = StaggerAnimationState;
         ChangeState(State.Stagger);
     }

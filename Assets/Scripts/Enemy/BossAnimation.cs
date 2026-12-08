@@ -1,4 +1,4 @@
-using System.Collections;
+ï»¿using System.Collections;
 using UnityEngine;
 using UnityEngine.Playables;
 
@@ -7,37 +7,37 @@ public class BossAnimation : MonoBehaviour
     public Animator m_Animator;
 
     /// <summary>
-    /// HitBox—p
+    /// HitBoxç”¨
     /// </summary>
     [System.Serializable]
     class Body
     {
         public BodyInfo bodyInfo;
-        [Tooltip("“Ëi‚È‚ÇABodyInfo‚ğg‚í‚È‚¢UŒ‚‚Í‚±‚±‚ÉHitBox‚ğ“ü‚ê‚Ü‚µ‚å‚¤")]
+        [Tooltip("çªé€²ãªã©ã€BodyInfoã‚’ä½¿ã‚ãªã„æ”»æ’ƒã¯ã“ã“ã«HitBoxã‚’å…¥ã‚Œã¾ã—ã‚‡ã†")]
         public GameObject hitBox;
     }
 
     /// <summary>
-    /// ƒAƒjƒ[ƒVƒ‡ƒ“‚²‚Æ‚Ìƒ{ƒfƒB‚Ìİ’è    
+    /// ã‚¢ãƒ‹ãƒ¡ãƒ¼ã‚·ãƒ§ãƒ³ã”ã¨ã®ãƒœãƒ‡ã‚£ã®è¨­å®š    
     /// 0:idle
-    /// 1:‰Eƒpƒ“ƒ`
-    /// 2:¶ƒpƒ“ƒ`
-    /// 3:‰EƒLƒbƒN
-    /// 4:¶ƒLƒbƒN
-    /// 5:“Ëi
-    /// 6:‚æ‚ë‚¯
+    /// 1:å³ãƒ‘ãƒ³ãƒ
+    /// 2:å·¦ãƒ‘ãƒ³ãƒ
+    /// 3:å³ã‚­ãƒƒã‚¯
+    /// 4:å·¦ã‚­ãƒƒã‚¯
+    /// 5:çªé€²
+    /// 6:ã‚ˆã‚ã‘
     /// </summary>
     [SerializeField] Body[] AnimationBody;
 
     /// <summary>
-    /// ƒ{ƒX‚ÌƒAƒjƒ[ƒVƒ‡ƒ“‚ğ“®‚©‚µ‚Ü‚·
+    /// ãƒœã‚¹ã®ã‚¢ãƒ‹ãƒ¡ãƒ¼ã‚·ãƒ§ãƒ³ã‚’å‹•ã‹ã—ã¾ã™
     /// 0:idle
-    /// 1:‰Eƒpƒ“ƒ`
-    /// 2:¶ƒpƒ“ƒ`
-    /// 3:‰EƒLƒbƒN
-    /// 4:¶ƒLƒbƒN
-    /// 5:“Ëi
-    /// 6:‚æ‚ë‚¯
+    /// 1:å³ãƒ‘ãƒ³ãƒ
+    /// 2:å·¦ãƒ‘ãƒ³ãƒ
+    /// 3:å³ã‚­ãƒƒã‚¯
+    /// 4:å·¦ã‚­ãƒƒã‚¯
+    /// 5:çªé€²
+    /// 6:ã‚ˆã‚ã‘
     /// </summary>
     public int bossState = 0;
 
@@ -82,18 +82,18 @@ public class BossAnimation : MonoBehaviour
     {
         Body body = AnimationBody[animationNumber];
         if (body.bodyInfo != null)
-            body.bodyInfo.SetHitboxOn();       // ƒpƒ“ƒ`EƒLƒbƒN‚È‚Ç
+            body.bodyInfo.SetHitboxOn();       // ãƒ‘ãƒ³ãƒãƒ»ã‚­ãƒƒã‚¯ãªã©
         else if (body.hitBox != null)
-            body.hitBox.SetActive(true);       // “Ëi(•”ˆÊŠÖŒW–³‚¢UŒ‚)
+            body.hitBox.SetActive(true);       // çªé€²(éƒ¨ä½é–¢ä¿‚ç„¡ã„æ”»æ’ƒ)
     }
 
     public void SetHitBoxOff(int animationNumber)
     {
         Body body = AnimationBody[animationNumber];
         if (body.bodyInfo != null)
-            body.bodyInfo.SetHitboxOff();       // ƒpƒ“ƒ`EƒLƒbƒN‚È‚Ç
+            body.bodyInfo.SetHitboxOff();       // ãƒ‘ãƒ³ãƒãƒ»ã‚­ãƒƒã‚¯ãªã©
         else if (body.hitBox != null)
-            body.hitBox.SetActive(false);       // “Ëi(•”ˆÊŠÖŒW–³‚¢UŒ‚)
+            body.hitBox.SetActive(false);       // çªé€²(éƒ¨ä½é–¢ä¿‚ç„¡ã„æ”»æ’ƒ)
     }
 
     public void PlayPunchSE()
@@ -119,5 +119,14 @@ public class BossAnimation : MonoBehaviour
     public void PlayWalkSE()
     {
         SoundManager.playSound.PlayBossWalkSE();
+    }
+
+    /// <summary>
+    /// æŒ‡å®šã—ãŸä½ç½®ã¾ã§ã‚¢ãƒ‹ãƒ¡ãŒé€²ã‚“ã ã‹ã€‚ç¯„å›²ã¯0~1
+    /// </summary>
+    public bool IsPlayedPast(string stateName, float normalizedTime)
+    {
+        AnimatorStateInfo info = m_Animator.GetCurrentAnimatorStateInfo(0);
+        return info.IsName(stateName) && info.normalizedTime >= normalizedTime && !m_Animator.IsInTransition(0);
     }
 }

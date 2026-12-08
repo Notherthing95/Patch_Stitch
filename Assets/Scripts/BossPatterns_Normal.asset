@@ -1,0 +1,43 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c2c65bf89d767964faa319c02dab2727, type: 3}
+  m_Name: BossPatterns_Normal
+  m_EditorClassIdentifier: Assembly-CSharp::BossPattern
+  nearDistance: 4
+  patterns:
+  - name: "\u53F3\u5DE6\u30EF\u30F3\u30C4\u30FC"
+    attackNames:
+    - "\u53F3\u30D1\u30F3\u30C1"
+    - "\u5DE6\u30D1\u30F3\u30C1"
+    nearWeight: 3
+    farWeight: 0
+  - name: "\u5DE6\u53F3\u30EF\u30F3\u30C4\u30FC"
+    attackNames:
+    - "\u5DE6\u30D1\u30F3\u30C1"
+    - "\u53F3\u30D1\u30F3\u30C1"
+    nearWeight: 2
+    farWeight: 0
+  - name: "\u7A81\u9032"
+    attackNames:
+    - "\u7A81\u9032"
+    nearWeight: 0.5
+    farWeight: 3
+  - name: "\u53F3\u30AD\u30C3\u30AF"
+    attackNames:
+    - "\u53F3\u30AD\u30C3\u30AF"
+    nearWeight: 3
+    farWeight: 1
+  - name: "\u5DE6\u30AD\u30C3\u30AF"
+    attackNames:
+    - "\u5DE6\u30AD\u30C3\u30AF"
+    nearWeight: 3
+    farWeight: 1

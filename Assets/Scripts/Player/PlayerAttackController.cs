@@ -153,7 +153,7 @@ public class PlayerAttackController : MonoBehaviour
         Debug.DrawRay(transform.position + -transform.up.normalized * attackRange - transform.forward.normalized * rayOriginOffset, transform.forward * attackReach, Color.red);
 
         //Ú’n”»’è
-        if (_moveController.IsGround())
+        if (_moveController.IsGround() && !_moveController.IsKnockBack())   // ’Ç‰Á ‚Á”ò‚Ñ’†‚ÍUŒ‚•s‰Â‚É‚·‚é
         {
             if (_isInCombat)
             {
@@ -374,5 +374,16 @@ public class PlayerAttackController : MonoBehaviour
         // ‚Á”ò‚Î‚³‚ê‚½‚ç—\’è‚µ‚Ä‚¢‚½UŒ‚‚ğæ‚èÁ‚·(’Ç‰Á)
         CancelInvoke(nameof(Attack));
         CancelInvoke(nameof(FinalAttack));
+    }
+
+    /// <summary>
+    /// ‚Á”ò‚Î‚³‚ê‚½‚Æ‚«‚É—\–ñ‚µ‚Ä‚¢‚½UŒ‚‚ğæ‚èÁ‚·
+    /// </summary>
+    public void CancelAttack()
+    {
+        CancelInvoke(nameof(Attack));
+        CancelInvoke(nameof(FinalAttack));
+        isAttacking = false;
+        _attackTimer = 0;
     }
 }

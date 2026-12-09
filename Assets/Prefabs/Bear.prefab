@@ -130,6 +130,7 @@ MonoBehaviour:
     dashSpeed: 0
     dashStateName: 
     cooldown: 0
+    comboExitTime: 1
   - name: "\u5DE6\u30D1\u30F3\u30C1"
     animationState: 2
     stateName: Punch_Left
@@ -140,6 +141,7 @@ MonoBehaviour:
     dashSpeed: 0
     dashStateName: 
     cooldown: 0
+    comboExitTime: 1
   - name: "\u53F3\u30AD\u30C3\u30AF"
     animationState: 3
     stateName: Kick_Right
@@ -150,6 +152,7 @@ MonoBehaviour:
     dashSpeed: 0
     dashStateName: 
     cooldown: 0
+    comboExitTime: 1
   - name: "\u5DE6\u30AD\u30C3\u30AF"
     animationState: 4
     stateName: Kick_Left
@@ -160,6 +163,7 @@ MonoBehaviour:
     dashSpeed: 0
     dashStateName: 
     cooldown: 0
+    comboExitTime: 1
   - name: "\u7A81\u9032"
     animationState: 5
     stateName: EndCharge
@@ -171,9 +175,11 @@ MonoBehaviour:
     dashSpeed: 10
     dashStateName: Charging
     cooldown: 15
+    comboExitTime: 1
   enemySpeed: 20
   patternSet: {fileID: 11400000, guid: 727e6497e6b41c045bef1f9ac7e751e8, type: 2}
   windUpTime: 0.5
+  comboWindUpTime: 0.3
   recoverTime: 0.01
   distance: 0
   attackRange: 10

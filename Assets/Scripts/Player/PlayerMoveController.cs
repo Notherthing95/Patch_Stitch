@@ -142,7 +142,7 @@ public class PlayerMoveController : MonoBehaviour
             _playerRigidbody.linearDamping = DampingValue;
 
             //攻撃中と吹っ飛ばされ中、ライフゼロは移動不可
-            if (!_attackController.isAttacking && !_attackController.isFinalAttacking && _knockBackTimer == -1f && !(_playerInfo.PlayerLife == 0))
+            if (!_attackController.isAttacking && !_attackController.isFinalAttacking && _knockBackTimer == -1f && !(_playerInfo.PlayerLife == 0) && !PlayerAnimation.IsActionPlaying() || _dodgeTimer >= 0 /*追加*/)
             {
                 //移動速度の設定
                 SetMoveSpeed();
@@ -264,6 +264,8 @@ public class PlayerMoveController : MonoBehaviour
 
         PlayerAnimation.playerState = 9;
         _knockBackTimer = 0;
+
+        _attackController.CancelAttack();   // 予約していた攻撃を取り消す
     }
 
     /// <summary>
@@ -294,4 +296,14 @@ public class PlayerMoveController : MonoBehaviour
             _knockBackTimer = -1f;
         }
     }
+
+    /// <summary>
+    /// 吹っ飛ばされている最中か
+    /// </summary>
+    public bool IsKnockBack()
+    {
+        return _knockBackTimer >= 0;
+    }
+
+
 }

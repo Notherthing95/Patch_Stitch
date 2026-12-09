@@ -442,7 +442,6 @@ public class EnemyAI : MonoBehaviour
         }
         return pool[pool.Count - 1];
     }
-    
 
     /// <summary>
     /// 少しずつプレイヤーの方角を向く

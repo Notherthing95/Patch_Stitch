@@ -1,4 +1,4 @@
-using JetBrains.Annotations;
+ï»¿using JetBrains.Annotations;
 using UnityEngine;
 
 public class PlayerAnimation : MonoBehaviour
@@ -8,67 +8,67 @@ public class PlayerAnimation : MonoBehaviour
     private PlayerMoveController _playerMoveController;
 
     /// <summary>
-    /// ƒAƒjƒ[ƒVƒ‡ƒ“‚ğ“®‚©‚µ‚Ü‚· 
+    /// ã‚¢ãƒ‹ãƒ¡ãƒ¼ã‚·ãƒ§ãƒ³ã‚’å‹•ã‹ã—ã¾ã™ 
     /// <para>0:idle</para>
-    /// <para>1:•à‚­</para>
-    /// <para>2:ƒ_ƒbƒVƒ…</para>
-    /// <para>3:UŒ‚01</para>
-    /// <para>4:UŒ‚02</para>
-    /// <para>5:UŒ‚03</para>
-    /// <para>6:UŒ‚04</para>
-    /// <para>7:‹Ê—¯‚ßƒtƒBƒjƒbƒVƒ…</para>
-    /// <para>8:“]‚Ô</para>
-    /// <para>9:‚Á”ò‚Î‚³‚ê‚é</para>
-    /// <para>10:ˆø‚Á’£‚ç‚ê‚é</para>
-    /// <para>11:‚Ì‚¯‚¼‚è</para>
-    /// <para>12:‘O‰ñ”ğ</para>
-    /// <para>13:Œã‚ë‰ñ”ğ</para>
+    /// <para>1:æ­©ã</para>
+    /// <para>2:ãƒ€ãƒƒã‚·ãƒ¥</para>
+    /// <para>3:æ”»æ’ƒ01</para>
+    /// <para>4:æ”»æ’ƒ02</para>
+    /// <para>5:æ”»æ’ƒ03</para>
+    /// <para>6:æ”»æ’ƒ04</para>
+    /// <para>7:ç‰ç•™ã‚ãƒ•ã‚£ãƒ‹ãƒƒã‚·ãƒ¥</para>
+    /// <para>8:è»¢ã¶</para>
+    /// <para>9:å¹ã£é£›ã°ã•ã‚Œã‚‹</para>
+    /// <para>10:å¼•ã£å¼µã‚‰ã‚Œã‚‹</para>
+    /// <para>11:ã®ã‘ãã‚Š</para>
+    /// <para>12:å‰å›é¿</para>
+    /// <para>13:å¾Œã‚å›é¿</para>
     /// 
     /// </summary>
     static public int playerState = 0;
 
     ///// <summary>
-    ///// ƒvƒŒƒCƒ„[‚ÌƒAƒjƒ[ƒVƒ‡ƒ“‘”
+    ///// ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã®ã‚¢ãƒ‹ãƒ¡ãƒ¼ã‚·ãƒ§ãƒ³ç·æ•°
     ///// </summary>
     //[SerializeField] int amountAnimation;
 
     /// <summary>
-    /// ˆê‰ñ‚¾‚¯Ä¶‚µ‚Ä‘Ò‹@‚É–ß‚·ƒAƒjƒ[ƒVƒ‡ƒ“ƒXƒe[ƒg
+    /// ä¸€å›ã ã‘å†ç”Ÿã—ã¦å¾…æ©Ÿã«æˆ»ã™ã‚¢ãƒ‹ãƒ¡ãƒ¼ã‚·ãƒ§ãƒ³ã‚¹ãƒ†ãƒ¼ãƒˆ
     /// </summary>
     static readonly string[] OneShotStates =
     {
-    "P_Attack01",        // 3 UŒ‚01
-    "P_Attack02",        // 4 UŒ‚02
-    "P_Attack03",        // 5 UŒ‚03
-    "P_Attack04",        // 6 UŒ‚04
-    "P_TamadomeFINISH",  // 7 ‹Ê—¯‚ß
-    "P_Knockdown01",     // 8 “]‚Ô
-    "P_Knockdown02",     // 9 ‚Á”ò‚Ñ
-    "P_Pulled",          // 10 ˆø‚Á’£‚ç‚ê
-    "P_HitReact",        // 11 ‚Ì‚¯‚¼‚è
-    "P_Dodge_Forward",   // 12 ‘O‰ñ”ğ
-    "P_Dodge_Backward",  // 13 Œã‚ë‰ñ”ğ
+    "P_Attack01",        // 3 æ”»æ’ƒ01
+    "P_Attack02",        // 4 æ”»æ’ƒ02
+    "P_Attack03",        // 5 æ”»æ’ƒ03
+    "P_Attack04",        // 6 æ”»æ’ƒ04
+    "P_TamadomeFINISH",  // 7 ç‰ç•™ã‚
+    "P_Knockdown01",     // 8 è»¢ã¶
+    "P_Knockdown02",     // 9 å¹ã£é£›ã³
+    "P_Pulled",          // 10 å¼•ã£å¼µã‚‰ã‚Œ
+    "P_HitReact",        // 11 ã®ã‘ãã‚Š
+    "P_Dodge_Forward",   // 12 å‰å›é¿
+    "P_Dodge_Backward",  // 13 å¾Œã‚å›é¿
     };
 
     static readonly string[] AttackStates =
     {
-    "P_Attack01",        // 1 UŒ‚01
-    "P_Attack02",        // 2 UŒ‚02
-    "P_Attack03",        // 3 UŒ‚03
-    "P_Attack04",        // 4 UŒ‚04
+    "P_Attack01",        // 1 æ”»æ’ƒ01
+    "P_Attack02",        // 2 æ”»æ’ƒ02
+    "P_Attack03",        // 3 æ”»æ’ƒ03
+    "P_Attack04",        // 4 æ”»æ’ƒ04
     };
 
-    [Header("‹Ê—¯‚ß‚ÌƒXƒ[‰‰o‚Ì’·‚³")]
+    [Header("ç‰ç•™ã‚ã®ã‚¹ãƒ­ãƒ¼æ¼”å‡ºã®é•·ã•")]
     [SerializeField] float slowThrowScale = 0.7f;
 
-    [Tooltip("EndSlow‚Ì•ÛŒ¯")]
+    [Tooltip("EndSlowã®ä¿é™º")]
     [SerializeField] float maxSlowTime = 2f;
 
     private float _defaultFixedDeltaTime;
     private bool _isSlow = false;
     private float _slowTimer = 0f;
 
-    [Header("‚±‚±‚ÉPlayer‚ÌRigidbody‚ğ“ü‚ê‚é")]
+    [Header("ã“ã“ã«Playerã®Rigidbodyã‚’å…¥ã‚Œã‚‹")]
     [SerializeField]Rigidbody playerRb;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -93,7 +93,7 @@ public class PlayerAnimation : MonoBehaviour
         }
         if (_isSlow)
         {
-            _slowTimer += Time.unscaledDeltaTime;   // ƒXƒ[‚Ì‰e‹¿‚ğó‚¯‚È‚¢A–{“–‚ÌŒo‰ßŠÔ
+            _slowTimer += Time.unscaledDeltaTime;   // ã‚¹ãƒ­ãƒ¼ã®å½±éŸ¿ã‚’å—ã‘ãªã„ã€æœ¬å½“ã®çµŒéæ™‚é–“
             if (_slowTimer >= maxSlowTime)
                 EndSlow();
         }
@@ -118,7 +118,7 @@ public class PlayerAnimation : MonoBehaviour
     }
 
     /// <summary>
-    /// UŒ‚ƒAƒjƒ[ƒVƒ‡ƒ“‚ğÅ‰‚©‚çÄ¶‚·‚éB‰ñ”‚Å˜A‘±UŒ‚‚É‚È‚é
+    /// æ”»æ’ƒã‚¢ãƒ‹ãƒ¡ãƒ¼ã‚·ãƒ§ãƒ³ã‚’æœ€åˆã‹ã‚‰å†ç”Ÿã™ã‚‹ã€‚å›æ•°ã§é€£ç¶šæ”»æ’ƒã«ãªã‚‹
     /// </summary>
     public void PlayAttack(int index)
     {
@@ -131,7 +131,7 @@ public class PlayerAnimation : MonoBehaviour
     {
         Time.timeScale = slowThrowScale;
         Time.fixedDeltaTime = _defaultFixedDeltaTime * slowThrowScale;
-        m_Animator.updateMode = AnimatorUpdateMode.UnscaledTime; // ƒvƒŒƒCƒ„[‚ÌƒAƒjƒ[ƒVƒ‡ƒ“‚Í’Êí‚Ì‘¬‚³‚É‚È‚é
+        m_Animator.updateMode = AnimatorUpdateMode.UnscaledTime; // ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã®ã‚¢ãƒ‹ãƒ¡ãƒ¼ã‚·ãƒ§ãƒ³ã¯é€šå¸¸ã®é€Ÿã•ã«ãªã‚‹
         _isSlow = true;
         _slowTimer = 0f;
 
@@ -166,9 +166,8 @@ public class PlayerAnimation : MonoBehaviour
             EndSlow();
     }
 
-
     /// <summary>
-    /// ‚à‚µ‚©‚µ‚½‚çAUŒ‚‚ÌÛ‚É‚±‚ê‚ğŒÄ‚ñ‚ÅƒvƒŒƒCƒ„[‚ğƒAƒjƒ[ƒVƒ‡ƒ“‚Á‚Û‚­“®‚©‚·‚©‚à
+    /// ã‚‚ã—ã‹ã—ãŸã‚‰ã€æ”»æ’ƒã®éš›ã«ã“ã‚Œã‚’å‘¼ã‚“ã§ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã‚’ã‚¢ãƒ‹ãƒ¡ãƒ¼ã‚·ãƒ§ãƒ³ã£ã½ãå‹•ã‹ã™ã‹ã‚‚
     /// </summary>
     public void AddForceAnimation()
     {
@@ -176,5 +175,13 @@ public class PlayerAnimation : MonoBehaviour
         Vector3 force = new Vector3(1.0f, 1.0f, 1.0f);
         playerRb.AddForce(force);
 
+    }
+
+    /// <summary>
+    /// æ”»æ’ƒãƒ»ç‰ç•™ã‚ã®ã‚¢ãƒ‹ãƒ¡ãƒ¼ã‚·ãƒ§ãƒ³ä¸­ã‹ï¼ˆ3ã€œ7ï¼‰
+    /// </summary>
+    public static bool IsActionPlaying()
+    {
+        return playerState >= 3 && playerState <= 7;
     }
 }

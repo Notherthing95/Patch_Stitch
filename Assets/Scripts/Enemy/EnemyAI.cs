@@ -215,7 +215,7 @@ public class EnemyAI : MonoBehaviour
                 // 突進攻撃の移動
                 if (_current.dashSpeed > 0)
                 {
-                    // 進むステートの指定が無いか、指定したステートを再生中のときだけ進む
+                    // 進むStateの指定が無いか、指定したStateを再生中のときだけ進む
                     if (string.IsNullOrEmpty(_current.dashStateName) || bossAnimation.IsPlaying(_current.dashStateName))
                     {
                         navMeshAgent.Move(transform.forward * _current.dashSpeed * Time.deltaTime);
@@ -376,7 +376,7 @@ public class EnemyAI : MonoBehaviour
 
 
     /// <summary>
-    /// そのパターンを今使えるか
+    /// そのパターンを今使えるかどうか
     /// </summary>
     bool CanUsePattern(BossPattern.BossPatternClass pattern, float distance)
     {

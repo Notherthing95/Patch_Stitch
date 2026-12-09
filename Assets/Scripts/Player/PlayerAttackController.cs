@@ -158,7 +158,7 @@ public class PlayerAttackController : MonoBehaviour
         Debug.DrawRay(transform.position + -transform.up.normalized * attackRange - transform.forward.normalized * rayOriginOffset, transform.forward * attackReach, Color.red);
 
         //接地判定
-        if (_moveController.IsGround())
+        if (_moveController.IsGround() && !_moveController.IsKnockBack())   // 追加 吹っ飛び中は攻撃不可にする
         {
             if (_isInCombat && _moveController.knockBackTimer == -1f)
             {
@@ -231,6 +231,8 @@ public class PlayerAttackController : MonoBehaviour
 
         _spring.connectedAnchor = attackPoint.transform.position;
 
+        PlayStitchFeedback(); // 追加
+
     }
 
     /// <summary>
@@ -243,7 +245,27 @@ public class PlayerAttackController : MonoBehaviour
             moveRange -= rangeDecreaseAmount;
             _spring.maxDistance = moveRange;
             _bodyInfo.Hit();
+            PlayStitchFeedback(); // 追加
         }
+        else
+            SoundManager.playSound.PlayMissStitchSE();  // 追加(縫い切れないのでミス)
+    }
+
+
+    /// <summary>
+    /// 縫った時の手応え等々の処理
+    /// </summary>
+    void PlayStitchFeedback()
+    {
+        SoundManager.playSound.PlayBossDamageSE();
+
+        Animator bearAnimator = _bodyInfo.GetComponentInParent<Animator>();
+        if (HitStop.instance != null)
+            HitStop.instance.PlayHitStop(HitStop.instance.normalHitStopTime, _playerAnimation.m_Animator, bearAnimator);
+
+        EnemyShake shake = _bodyInfo.GetComponentInParent<EnemyShake>();
+        if (shake != null)
+            shake.Shake();
     }
 
     /// <summary>
@@ -254,19 +276,19 @@ public class PlayerAttackController : MonoBehaviour
         Physics.SphereCast(transform.position - transform.forward.normalized * rayOriginOffset, attackRange, transform.forward, out _hit, attackReach, _enemyLayer);
         if (_hit.collider != null)
         {
-            SoundManager.playSound.PlayBossDamageSE();
+            //SoundManager.playSound.PlayBossDamageSE();
 
-            // (追加)ヒットストップ(通常版)
-            if(HitStop.instance != null)
-            {
-                Animator bearAnimator = _hit.collider.GetComponentInParent<Animator>();
-                EnemyShake shake = _hit.collider.GetComponentInParent<EnemyShake>();
+            //// (追加)ヒットストップ(通常版)
+            //if(HitStop.instance != null)
+            //{
+            //    Animator bearAnimator = _hit.collider.GetComponentInParent<Animator>();
+            //    EnemyShake shake = _hit.collider.GetComponentInParent<EnemyShake>();
 
-                HitStop.instance.PlayHitStop(HitStop.instance.normalHitStopTime, _playerAnimation.m_Animator, bearAnimator);
+            //    HitStop.instance.PlayHitStop(HitStop.instance.normalHitStopTime, _playerAnimation.m_Animator, bearAnimator);
 
-                if (shake != null)
-                    shake.Shake();
-            }
+            //    if (shake != null)
+            //        shake.Shake();
+            //}
 
             if (!_isInCombat)
             {
@@ -275,6 +297,10 @@ public class PlayerAttackController : MonoBehaviour
             else if (_combatEnemyName == _hit.collider.name)
             {
                 OnHit();
+            }
+            else // 追加
+            {
+                SoundManager.playSound.PlayMissStitchSE();
             }
         }
 
@@ -353,5 +379,16 @@ public class PlayerAttackController : MonoBehaviour
         // 吹っ飛ばされたら予定していた攻撃を取り消す(追加)
         CancelInvoke(nameof(Attack));
         CancelInvoke(nameof(FinalAttack));
+    }
+
+    /// <summary>
+    /// 吹っ飛ばされたときに予約していた攻撃を取り消す
+    /// </summary>
+    public void CancelAttack()
+    {
+        CancelInvoke(nameof(Attack));
+        CancelInvoke(nameof(FinalAttack));
+        isAttacking = false;
+        _attackTimer = 0;
     }
 }

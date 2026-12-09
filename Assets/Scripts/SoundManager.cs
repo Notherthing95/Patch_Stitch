@@ -8,6 +8,7 @@ public class SoundManager : MonoBehaviour
 
     [Header("ここにStitchingフォルダから自由にSEを入れて試してみよう")]
     [SerializeField] AudioClip StitchSE;
+    [SerializeField] AudioClip MissStitchSE;
     [SerializeField] AudioClip BossPunchSE;
     [SerializeField] AudioClip BossKickSE;
     [SerializeField] AudioClip PlayerDamageSE;
@@ -51,6 +52,11 @@ public class SoundManager : MonoBehaviour
     public void PlayAttackSE()
     {
         Play(StitchSE);
+    }
+
+    public void PlayMissStitchSE()
+    {
+        Play(MissStitchSE);
     }
 
     public void PlayBossPunchSE()

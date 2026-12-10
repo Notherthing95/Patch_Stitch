@@ -141,8 +141,9 @@ public class PlayerMoveController : MonoBehaviour
             //プレイヤーが停止するのを早める
             _playerRigidbody.linearDamping = DampingValue;
 
-            //攻撃中と吹っ飛ばされ中、ライフゼロは移動不可
-            if (!_attackController.isAttacking && !_attackController.isFinalAttacking && knockBackTimer == -1f && !(_playerInfo.PlayerLife == 0))
+            //攻撃中と吹っ飛ばされ中、ライフゼロは移動不可 + 追加で
+            if (!_attackController.isAttacking && !_attackController.isFinalAttacking && knockBackTimer == -1f && !(_playerInfo.PlayerLife == 0)
+            && (!PlayerAnimation.IsActionPlaying() || _dodgeTimer >= 0))
             {
                 //移動速度の設定
                 SetMoveSpeed();

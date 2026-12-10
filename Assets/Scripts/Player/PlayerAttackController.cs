@@ -157,8 +157,12 @@ public class PlayerAttackController : MonoBehaviour
         Debug.DrawRay(transform.position + transform.up.normalized * attackRange - transform.forward.normalized * rayOriginOffset, transform.forward * attackReach, Color.red);
         Debug.DrawRay(transform.position + -transform.up.normalized * attackRange - transform.forward.normalized * rayOriginOffset, transform.forward * attackReach, Color.red);
 
+        // ’Ç‰Á: ‚à‚µ‚Á”ò‚Î‚³‚ê‚½‚çA—\–ñ‚µ‚Ä‚¢‚½UŒ‚‚ğæ‚èÁ‚·
+        if (_moveController.knockBackTimer >= 0 && isAttacking)
+            CancelAttack();
+
         //Ú’n”»’è
-        if (_moveController.IsGround() && !_moveController.IsKnockBack())   // ’Ç‰Á ‚Á”ò‚Ñ’†‚ÍUŒ‚•s‰Â‚É‚·‚é
+        if (_moveController.IsGround() && _moveController.knockBackTimer < 0)   // ’Ç‰Á ‚Á”ò‚Ñ’†‚ÍUŒ‚•s‰Â‚É‚·‚é
         {
             if (_isInCombat && _moveController.knockBackTimer == -1f)
             {

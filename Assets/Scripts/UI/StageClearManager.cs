@@ -30,6 +30,7 @@ public class StageClearManager : MonoBehaviour
         if (clearText != null)
             clearText.SetActive(true);
 
+        SoundManager.playSound.FadeOutBGM(waitTime);
         Invoke(nameof(LoadNextScene), waitTime);
     }
 

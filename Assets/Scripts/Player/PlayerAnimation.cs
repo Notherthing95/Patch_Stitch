@@ -35,19 +35,32 @@ public class PlayerAnimation : MonoBehaviour
     /// <summary>
     /// 一回だけ再生して待機に戻すアニメーションステート
     /// </summary>
-    static readonly string[] OneShotStates =
+    struct OneShotState
     {
-    "P_Attack01",        // 3 攻撃01
-    "P_Attack02",        // 4 攻撃02
-    "P_Attack03",        // 5 攻撃03
-    "P_Attack04",        // 6 攻撃04
-    "P_TamadomeFINISH",  // 7 玉留め
-    "P_Knockdown01",     // 8 転ぶ
-    "P_Knockdown02",     // 9 吹っ飛び
-    "P_Pulled",          // 10 引っ張られ
-    "P_HitReact",        // 11 のけぞり
-    "P_Dodge_Forward",   // 12 前回避
-    "P_Dodge_Backward",  // 13 後ろ回避
+        public string name;
+        public int number;
+
+        public OneShotState(string name,int number)
+        {
+            this.name = name;
+            this.number = number;
+        }
+    }
+
+
+    static readonly OneShotState[] OneShotStates =
+    {
+    new OneShotState("P_Attack01",3),           // 3 攻撃01
+    new OneShotState("P_Attack02",4),           // 4 攻撃02
+    new OneShotState("P_Attack03",5),           // 5 攻撃03
+    new OneShotState("P_Attack04",6),           // 6 攻撃04
+    new OneShotState("P_TamadomeFINISH",7),     // 7 玉留め
+    new OneShotState("P_Knockdown01",8),        // 8 転ぶ
+    new OneShotState("P_Knockdown02",9),        // 9 吹っ飛び
+    new OneShotState("P_Pulled",10),            // 10 引っ張られ
+    new OneShotState("P_HitReact",11),          // 11 のけぞり
+    new OneShotState("P_Dodge_Forward",12),     // 12 前回避
+    new OneShotState("P_Dodge_Backward",13),    // 13 後ろ回避
     };
 
     static readonly string[] AttackStates =
@@ -84,9 +97,9 @@ public class PlayerAnimation : MonoBehaviour
     {
 
         m_Animator.SetInteger("AnimationTransition", playerState);
-        foreach (string stateName in OneShotStates)
+        foreach (OneShotState state in OneShotStates)
         {
-            if (CheckNormalizedAnimation(stateName))
+            if (playerState == state.number && CheckNormalizedAnimation(state.name))
             {
                 SetIdle();
             }
@@ -122,6 +135,10 @@ public class PlayerAnimation : MonoBehaviour
     /// </summary>
     public void PlayAttack(int index)
     {
+        // 8~11のアニメーション中なら再生しない
+        if (playerState >= 8 && playerState <= 11)
+            return;
+
         index = index % AttackStates.Length;
         playerState = 3 + index;
         m_Animator.Play(AttackStates[index], 0, 0f);
@@ -140,6 +157,9 @@ public class PlayerAnimation : MonoBehaviour
 
     public void EndSlow()
     {
+        if (!_isSlow)   // スローが終わってたらreturn
+            return;
+
         Time.timeScale = 1f;
         Time.fixedDeltaTime = _defaultFixedDeltaTime;
         m_Animator.updateMode = AnimatorUpdateMode.Normal;

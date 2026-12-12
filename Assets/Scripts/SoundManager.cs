@@ -2,7 +2,9 @@ using UnityEngine;
 
 public class SoundManager : MonoBehaviour
 {
-    AudioSource audioSource;
+    AudioSource audioSource_SE;
+    // TODO:上から2つ目のAudioSourceを入れる。これだとわかりにくいので勝手に入れてくれるようにする
+    [SerializeField] AudioSource audioSource_BGM;
 
     public static SoundManager playSound { get; private set; }
 
@@ -20,23 +22,93 @@ public class SoundManager : MonoBehaviour
     [SerializeField] AudioClip TamadomeStartSE;
 
 
+    [Header("シーン開始時に流すBGM")]
+    [SerializeField] AudioClip startBGM;
+    [SerializeField] float startFadeInTime = 1f;
+
+    [Header("BGMの音量")]
+    [SerializeField] float bgmVolume = 0.5f;
+
+    // フェード用
+    private bool _isFading;
+    private float _fadeFrom;
+    private float _fadeTo;
+    private float _fadeTime;
+    private float _fadeTimer;
+    private bool _stopAfterFade;
+
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
 
     void Awake()
     {
         playSound = this;
-        audioSource = GetComponent<AudioSource>();
+        audioSource_SE = GetComponent<AudioSource>();
+    }
+
+    void Start()
+    {
+        if (startBGM != null)
+            PlayBGM(startBGM, startFadeInTime);
     }
     // Update is called once per frame
     void Update()
     {
-        
+        if (!_isFading)
+            return;
+
+        _fadeTimer += Time.unscaledDeltaTime;
+        float t = Mathf.Clamp01(_fadeTimer / _fadeTime);    // 値を0から1の範囲に修正する
+        audioSource_BGM.volume = Mathf.Lerp(_fadeFrom, _fadeTo, t);
+
+        if (t >= 1f)
+        {
+            _isFading = false;
+            if (_stopAfterFade)
+                audioSource_BGM.Stop();
+        }
     }
 
     void OnDestroy()
     {
         if (playSound == this)
             playSound = null;
+    }
+
+    public void PlayBGM(AudioClip clip, float fadeInTime)
+    {
+        if (clip == null)
+            return;
+
+        audioSource_BGM.clip = clip; // BGMのセット
+        audioSource_BGM.loop = true; // ループ再生
+        audioSource_BGM.volume = 0f;
+        audioSource_BGM.Play();
+        StartFadeInOut(0f, bgmVolume, fadeInTime, false);
+    }
+    public void FadeOutBGM(float waitTime)
+    {
+        if (!audioSource_BGM.isPlaying)
+            return;
+
+        StartFadeInOut(audioSource_BGM.volume, 0f, waitTime, true);
+    }
+    public void StartFadeInOut(float from, float to, float time, bool stopAfter)
+    {
+        _fadeFrom = from;
+        _fadeTo = to;
+        _fadeTime = time;
+        _fadeTimer = 0f;
+        _stopAfterFade = stopAfter;
+        _isFading = true;
+
+        if(time <= 0f)
+        {
+            audioSource_BGM.volume = to;
+            _isFading = false;
+            if (stopAfter)
+                audioSource_BGM.Stop();
+        }
     }
 
     /// <summary>
@@ -46,7 +118,7 @@ public class SoundManager : MonoBehaviour
     {
         if (clip == null)
             return;
-        audioSource.PlayOneShot(clip);
+        audioSource_SE.PlayOneShot(clip);
     }
 
     public void PlayAttackSE()
@@ -87,7 +159,6 @@ public class SoundManager : MonoBehaviour
     public void PlayBossWalkSE()
     {
         Play(BossWalkSE);
-        Debug.Log("aruiteru");
     }
     public void PlayBossChargeSE()
     {
@@ -95,7 +166,7 @@ public class SoundManager : MonoBehaviour
     }
     public void PlayTamadomeStartSE()
     {
-        Play(BossWalkSE);
+        Play(TamadomeStartSE);
     }
 
     

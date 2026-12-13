@@ -56,9 +56,31 @@ public class PlayerMoveController : MonoBehaviour
     [SerializeField] float dodgeDuration = 0.33f;
 
     /// <summary>
+    /// 2回の回避がこの時間内に行われたらクールタイムに入る
+    /// </summary>
+    [Header("2回の回避がこの時間内に行われたらクールタイムに入る")]
+    [SerializeField] float doubleDodgeInterval = 0.5f;
+
+    /// <summary>
+    /// 2連続で回避した後回避できない時間
+    /// </summary>
+    [Header("2連続で回避した後回避できない時間")]
+    [SerializeField] float dodgeCoolTime = 1.5f;
+
+    /// <summary>
     /// 回避し始めてから現在経った時間 0で開始 -1で停止
     /// </summary>
     float _dodgeTimer = -1f;
+
+    /// <summary>
+    /// 1回目の回避し始めてから現在経った時間 0で開始 -1で停止
+    /// </summary>
+    float _dodgeIntervalTimer = -1f;
+
+    /// <summary>
+    /// 2連続で回避してから現在経った時間 0で開始 -1で停止
+    /// </summary>
+    float _dodgeCoolTimeTimer = -1f;
 
     /// <summary>
     /// 走ると歩くを切り替える閾値
@@ -93,7 +115,7 @@ public class PlayerMoveController : MonoBehaviour
     /// <summary>
     /// 回避時の無敵である状態
     /// </summary>
-    public bool isInvincible {  get; private set; }
+    public bool isInvincible { get; private set; }
 
     [Header("回避時の無敵時間")]
     [SerializeField] float invincibleDuration = 0.1f;
@@ -112,7 +134,7 @@ public class PlayerMoveController : MonoBehaviour
     void Update()
     {
         //回避状態ならば
-        if(_dodgeTimer >= 0)
+        if (_dodgeTimer >= 0 || _dodgeIntervalTimer >= 0 || _dodgeCoolTimeTimer >= 0)
         {
             UpdateDodgeTimer();
         }
@@ -124,8 +146,19 @@ public class PlayerMoveController : MonoBehaviour
         //回避が入力されたら
         if (_dodgeAction.WasPressedThisFrame() && _dodgeTimer == -1f && PlayerAnimation.playerState != 7 && knockBackTimer == -1f && !PlayerAnimation.IsDownPlaying())
         {
-            _dodgeTimer = 0;
-            isInvincible = true;
+            if (_dodgeCoolTimeTimer == -1f)
+            {
+                _dodgeTimer = 0;
+                isInvincible = true;
+                if (_dodgeIntervalTimer == -1f)
+                {
+                    _dodgeIntervalTimer = 0;
+                }
+                else
+                {
+                    _dodgeCoolTimeTimer = 0;
+                }
+            }
         }
     }
 
@@ -133,7 +166,7 @@ public class PlayerMoveController : MonoBehaviour
     {
         _readVector = _moveAction.ReadValue<Vector2>();
 
-        
+
 
         //接地しているか
         if (IsGround())
@@ -269,12 +302,13 @@ public class PlayerMoveController : MonoBehaviour
     }
 
     /// <summary>
-    /// 回避してからの時間を更新して、Duration以上なら状態をfalseにする
+    /// 回避関連のタイマーを更新して、一定時間以上なら停止する
     /// </summary>
     void UpdateDodgeTimer()
     {
-        _dodgeTimer += Time.deltaTime;
-        if(_dodgeTimer >= invincibleDuration)
+        if (_dodgeTimer >= 0)
+            _dodgeTimer += Time.deltaTime;
+        if (_dodgeTimer >= invincibleDuration)
         {
             isInvincible = false;
         }
@@ -282,16 +316,30 @@ public class PlayerMoveController : MonoBehaviour
         {
             _dodgeTimer = -1f;
         }
+
+        if (_dodgeIntervalTimer >= 0)
+            _dodgeIntervalTimer += Time.deltaTime;
+        if (_dodgeIntervalTimer >= doubleDodgeInterval)
+        {
+            _dodgeIntervalTimer = -1f;
+        }
+
+        if (_dodgeCoolTimeTimer >= 0)
+            _dodgeCoolTimeTimer += Time.deltaTime;
+        if (_dodgeCoolTimeTimer >= dodgeCoolTime)
+        {
+            _dodgeCoolTimeTimer = -1f;
+        }
     }
 
     /// <summary>
-    /// 吹っ飛ばされてからの時間を更新して、Duration以上なら状態をfalseにする
+    /// 吹っ飛ばされてからの時間を更新して、Duration以上なら停止する
     /// </summary>
     void UpdateKnockBackTimer()
     {
         knockBackTimer += Time.deltaTime;
 
-        if(knockBackTimer >= KnockBackDuration)
+        if (knockBackTimer >= KnockBackDuration)
         {
             knockBackTimer = -1f;
         }

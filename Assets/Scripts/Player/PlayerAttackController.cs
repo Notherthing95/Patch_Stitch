@@ -8,9 +8,7 @@ public class PlayerAttackController : MonoBehaviour
 {
     InputAction _attackAction;
     InputAction _finalAttackAction;
-
     PlayerAnimation _playerAnimation;
-
     PlayerMoveController _moveController;
     BodyInfo _bodyInfo;
 
@@ -266,6 +264,8 @@ public class PlayerAttackController : MonoBehaviour
     {
         SoundManager.playSound.PlayBossDamageSE();
 
+        EffectManager.SpawnEffect.SpawnStitchEffect(transform);
+
         Animator bearAnimator = _bodyInfo.GetComponentInParent<Animator>();
         if (HitStop.instance != null)
             HitStop.instance.PlayHitStop(HitStop.instance.normalHitStopTime, _playerAnimation.m_Animator, bearAnimator);
@@ -283,20 +283,6 @@ public class PlayerAttackController : MonoBehaviour
         Physics.SphereCast(transform.position - transform.forward.normalized * rayOriginOffset, attackRange, transform.forward, out _hit, attackReach, _enemyLayer);
         if (_hit.collider != null)
         {
-            //SoundManager.playSound.PlayBossDamageSE();
-
-            //// (追加)ヒットストップ(通常版)
-            //if(HitStop.instance != null)
-            //{
-            //    Animator bearAnimator = _hit.collider.GetComponentInParent<Animator>();
-            //    EnemyShake shake = _hit.collider.GetComponentInParent<EnemyShake>();
-
-            //    HitStop.instance.PlayHitStop(HitStop.instance.normalHitStopTime, _playerAnimation.m_Animator, bearAnimator);
-
-            //    if (shake != null)
-            //        shake.Shake();
-            //}
-
             if (!_isInCombat)
             {
                 StartCombat();
@@ -383,9 +369,7 @@ public class PlayerAttackController : MonoBehaviour
         attackPoint.transform.parent = null;
         _isInCombat = false;
 
-        // 吹っ飛ばされたら予定していた攻撃を取り消す(追加)
-        CancelInvoke(nameof(Attack));
-        CancelInvoke(nameof(FinalAttack));
+        CancelAttack();
     }
 
     /// <summary>

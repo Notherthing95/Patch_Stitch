@@ -129,4 +129,12 @@ public class BossAnimation : MonoBehaviour
         AnimatorStateInfo info = m_Animator.GetCurrentAnimatorStateInfo(0);
         return info.IsName(stateName) && info.normalizedTime >= normalizedTime && !m_Animator.IsInTransition(0);
     }
+
+    /// <summary>
+    /// 突進用。呼ばれたら次のアニメーションへ遷移する。
+    /// </summary>
+    public void GoNextState()
+    {
+        m_Animator.SetTrigger("Next");
+    }
 }

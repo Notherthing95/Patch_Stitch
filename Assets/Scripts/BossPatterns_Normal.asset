@@ -33,7 +33,7 @@ MonoBehaviour:
     - "\u7A81\u9032"
     nearWeight: 0.5
     farWeight: 3
-    recoverTime: 3
+    recoverTime: 1
   - name: "\u53F3\u30AD\u30C3\u30AF"
     attackNames:
     - "\u53F3\u30AD\u30C3\u30AF"

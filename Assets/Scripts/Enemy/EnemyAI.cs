@@ -70,7 +70,10 @@ public class EnemyAI : MonoBehaviour
     /// </summary>
     [Tooltip("攻撃後の隙")][SerializeField] float recoverTime = 1.0f;
 
-    [Tooltip("攻撃にかかる最大の秒数(保険)")] public const float MaxAttackTime = 7.0f;
+    /// <summary>
+    /// 攻撃にかかる最大の秒数(保険)
+    /// </summary>
+    public const float MaxAttackTime = 10.0f;
 
     /// <summary>
     /// プレイヤーとボスの距離
@@ -212,6 +215,10 @@ public class EnemyAI : MonoBehaviour
 
             case State.Attack: // 攻撃
 
+                // コンボ中は攻撃と攻撃の間でプレイヤーの方へ向き直す
+                if (_patternStep > 0 && _timer < comboWindUpTime)
+                    FacePlayer();
+
                 // 突進攻撃の移動
                 if (_current.dashSpeed > 0)
                 {
@@ -222,34 +229,33 @@ public class EnemyAI : MonoBehaviour
                     }
                 }
 
-                // アニメーション終了後にRecoverへ移行
-                if (bossAnimation.CheckNormalizedAnimation(_current.stateName) || _timer >= MaxAttackTime)
+                // 次のアニメーションがあるか確認し、あれば早めに切り上げる
+                BossAttack next = PeekNextAttack();
+                float endTime;
+                if (next != null)
+                    endTime = _current.comboExitTime;   // 途中で切り上げる
+                else
+                    endTime = 1f;                       // 最後まで
+
+                if (bossAnimation.IsPlayedPast(_current.stateName, endTime) || _timer >= MaxAttackTime)
                 {
-                    // 次のアニメーションがあるか確認し、あれば早めに切り上げる
-                    BossAttack next = PeekNextAttack();
-                    float endTime;
+                    bossAnimation.SetHitBoxOff(_current.animationState);
+
                     if (next != null)
-                        endTime = _current.comboExitTime;   // 途中で切り上げる
-                    else
-                        endTime = 1f;                       // 最後まで
-
-                    if (bossAnimation.IsPlayedPast(_current.stateName, endTime) || _timer >= MaxAttackTime)
                     {
-                        bossAnimation.SetHitBoxOff(_current.animationState);
+                        _patternStep++;
+                        _current = next;
+                        _current.readyTime = Time.time + _current.cooldown;
+                        bossAnimation.bossState = _current.animationState;
+                        ChangeState(State.Attack);
+                    }
+                    else
+                    {
                         bossAnimation.SetIdle();
-
-                        if (next != null)
-                        {
-                            _patternStep++;
-                            _current = next;
-                            ChangeState(State.Windup);
-                        }
-                        else
-                        {
-                            ChangeState(State.Recover);
-                        }
+                        ChangeState(State.Recover);
                     }
                 }
+
                 break;
 
             case State.Recover: // 隙

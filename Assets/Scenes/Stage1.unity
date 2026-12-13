@@ -2822,16 +2822,16 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SoundManager
   audioSource_BGM: {fileID: 1415417681}
-  StitchSE: {fileID: 8300000, guid: 4661ca8f7d559674a876da5adc0ddb75, type: 3}
-  MissStitchSE: {fileID: 0}
-  BossPunchSE: {fileID: 8300000, guid: 8d3ef52b7832eda4085d3643c817e736, type: 3}
+  StitchSE: {fileID: 8300000, guid: bb12144ddb9e7324b9bcfdedb2e4e520, type: 3}
+  MissStitchSE: {fileID: 8300000, guid: e1dd38d4e83124449ba85c7c53356ea0, type: 3}
+  BossPunchSE: {fileID: 8300000, guid: ec240aae01b71ee47a68fa5e22bf71d1, type: 3}
   BossKickSE: {fileID: 8300000, guid: 196ba0b8c95ae9142a84360f9b2fa046, type: 3}
-  PlayerDamageSE: {fileID: 8300000, guid: ab8663622e2930442aa05ee870668eaf, type: 3}
-  TamadomeFinishSE: {fileID: 8300000, guid: caba8ff3620a1474384775fa18bea4f4, type: 3}
-  BossDamageSE: {fileID: 8300000, guid: 51551f5bc81083c43a2bbb90669cff5f, type: 3}
+  PlayerDamageSE: {fileID: 8300000, guid: f623a3f0ed779794396bbb57a5cc5124, type: 3}
+  TamadomeFinishSE: {fileID: 8300000, guid: 66b6e43e5844408458655b4fc1cbe9f8, type: 3}
+  BossDamageSE: {fileID: 8300000, guid: daef9dd934bbd614eb87bf5daf72d9f7, type: 3}
   PlayerWalkSE: {fileID: 8300000, guid: 0fb2fc74bcb929441978dc25a1b30610, type: 3}
   BossWalkSE: {fileID: 8300000, guid: 3f5d124e494e83a4db5bc6c1d2006219, type: 3}
-  BossChargeSE: {fileID: 8300000, guid: 7012b8f65d595fb438f65c9bb2e11a48, type: 3}
+  BossChargeSE: {fileID: 8300000, guid: 9f2f50b29329d5843853da234787dbba, type: 3}
   TamadomeStartSE: {fileID: 8300000, guid: 2637b41ca560e9747ba8036f30040dda, type: 3}
   startBGM: {fileID: 8300000, guid: 6823dc6aa6e172d49b256663020a9822, type: 3}
   startFadeInTime: 1

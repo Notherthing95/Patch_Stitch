@@ -10,9 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1569379115706542361}
   - component: {fileID: 7678196900095166409}
-  - component: {fileID: 8082907329018510425}
   - component: {fileID: 2008629836440295755}
-  - component: {fileID: 4355836838921504549}
   m_Layer: 0
   m_Name: StringLiner
   m_TagString: Untagged
@@ -153,27 +151,6 @@ LineRenderer:
   m_UseWorldSpace: 1
   m_Loop: 0
   m_ApplyActiveColorSpace: 1
---- !u!114 &8082907329018510425
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5788217359143320987}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: cc2ddce4177b153428d0fac32ff8dfe5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::StringLiner_test
-  attackController: {fileID: 0}
-  start: {x: 0, y: 0, z: 0}
-  controlPoint: {x: 0, y: 0, z: 0}
-  end: {x: 0, y: 0.68, z: 0}
-  pointS_Y: 0.8
-  point_Y: 0
-  pointE_Y: 0.68
-  Yurasu: 0
-  playrObj: {fileID: 0}
 --- !u!114 &2008629836440295755
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -186,19 +163,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1512dbc7814c4164a88d010c62580ecf, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::StringLinerSimple
-  player: {fileID: 0}
-  needleThreadPosition: {fileID: 0}
---- !u!114 &4355836838921504549
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5788217359143320987}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 888adef749e53c44188bf2b57f663cfe, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::StringLinerComplex
   player: {fileID: 0}
   needleThreadPosition: {fileID: 0}

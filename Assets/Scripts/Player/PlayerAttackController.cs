@@ -222,6 +222,7 @@ public class PlayerAttackController : MonoBehaviour
         attackPoint.SetActive(true);
         attackPoint.transform.parent = _hit.collider.transform;
         attackPoint.transform.position = _hit.point;
+        attackPoint.transform.localPosition = new(attackPoint.transform.localPosition.x / 2, attackPoint.transform.localPosition.y, attackPoint.transform.localPosition.z / 2);
 
         _maxMoveRange = _bodyInfo.stringRadius;
         moveRange = _maxMoveRange;
@@ -325,7 +326,7 @@ public class PlayerAttackController : MonoBehaviour
             Animator bearAnimator = _bodyInfo.GetComponentInParent<Animator>();
             HitStop.instance.PlayHitStop(HitStop.instance.finishHitStopTime, _playerAnimation.m_Animator, bearAnimator);
         }
-        
+
         EnemyAI enemyAI = _bodyInfo.GetComponentInParent<EnemyAI>();
         if (enemyAI != null)
             enemyAI.Stagger();
@@ -360,8 +361,8 @@ public class PlayerAttackController : MonoBehaviour
     void UpdateFinalAttackTimer()
     {
         _finalAttackTimer += Time.deltaTime;
-        
-        if(_finalAttackTimer >= FinalAttackDuration)
+
+        if (_finalAttackTimer >= FinalAttackDuration)
         {
             isFinalAttacking = false;
             _finalAttackTimer = 0;

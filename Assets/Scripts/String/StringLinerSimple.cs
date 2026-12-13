@@ -9,6 +9,7 @@ public class StringLinerSimple : MonoBehaviour
     LineRenderer _lineRenderer;
     [SerializeField] GameObject player;
     PlayerAttackController _playerAttackController;
+    PlayerMoveController _playerMoveController;
     [SerializeField] Transform needleThreadPosition;
 
     /// <summary>
@@ -32,6 +33,26 @@ public class StringLinerSimple : MonoBehaviour
     float[] _pointHeights = new float[3];
 
     /// <summary>
+    /// 糸の始点と終点の高さの合計 初期値1.35f
+    /// </summary>
+    float _heightOffset = 1.35f;
+
+    /// <summary>
+    /// 1フレーム前の糸の始点と終点の高さの合計 初期値1.35f
+    /// </summary>
+    float _previousHeightOffset = 1.35f;
+
+    /// <summary>
+    /// 糸のたるみを下方向に戻すために足していく変数
+    /// </summary>
+    float _directionFactorRecovery;
+
+    /// <summary>
+    /// 糸のたるみ係数 1fから-1f マイナスでたるみが上方向になる
+    /// </summary>
+    float _directionFactor = 1f;
+
+    /// <summary>
     /// 線の描画の細かさ
     /// </summary>
     const int Resolution = 100;
@@ -39,7 +60,7 @@ public class StringLinerSimple : MonoBehaviour
     /// <summary>
     /// 糸が揺れるように動かすための遅延の秒数
     /// </summary>
-    const float DelayTime = 0.30f;
+    const float DelayTime = 0.25f;
 
     /// <summary>
     /// 中心の制御点の位置のバッファ
@@ -51,6 +72,9 @@ public class StringLinerSimple : MonoBehaviour
     /// </summary>
     Queue<Vector3> _shakeVectorBuffer = new Queue<Vector3>();
 
+    //糸の縦揺れのためのキュー
+    Queue<float> _rawSaggingQueue = new Queue<float>();
+
     /// <summary>
     /// 動きのノイズを減らすための移動平均
     /// </summary>
@@ -59,18 +83,24 @@ public class StringLinerSimple : MonoBehaviour
     /// <summary>
     /// プレイヤーの高さの半分
     /// </summary>
-    const float _playerHeightHalf = 0.89f;
+    const float PlayerHeightHalf = 0.89f;
 
     /// <summary>
     /// 戦闘場所の地面の高さ
     /// </summary>
     float _groundHeight;
 
+    /// <summary>
+    /// startとendの中点
+    /// </summary>
+    Vector3 _midPoint;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         _lineRenderer = GetComponent<LineRenderer>();
         _playerAttackController = player.GetComponent<PlayerAttackController>();
+        _playerMoveController = player.GetComponent<PlayerMoveController>();
         _lineRenderer.positionCount = Resolution + 1;
         _lineRenderer.enabled = false;
     }
@@ -80,11 +110,17 @@ public class StringLinerSimple : MonoBehaviour
     {
         if (_playerAttackController.attackPoint.activeSelf)
         {
-            _groundHeight = player.transform.position.y - _playerHeightHalf;
+            if (_playerMoveController.IsGround())
+            {
+                _groundHeight = player.transform.position.y - PlayerHeightHalf;
+            }
             _start = needleThreadPosition.position;
             _end = _playerAttackController.attackPoint.transform.position;
             _controlPoints[0] = _start;
             _controlPoints[2] = _end;
+
+            _midPoint = _start + (_end - _start) / 2f;
+
 
             if (!_lineRenderer.enabled)
             {
@@ -92,12 +128,12 @@ public class StringLinerSimple : MonoBehaviour
 
                 for (int i = 0; i < DelayTime / Time.deltaTime; i++)
                 {
-                    _positionBuffer.Enqueue(_start + (_end - _start) / 2f);
+                    _positionBuffer.Enqueue(_midPoint);
                 }
 
                 for (int i = 0; i < _movingAverage.Length; i++)
                 {
-                    _movingAverage[i] = _start + (_end - _start) / 2f;
+                    _movingAverage[i] = _midPoint;
                 }
             }
 
@@ -105,21 +141,26 @@ public class StringLinerSimple : MonoBehaviour
             UpdateDelayedControlPoint();
             //糸を揺らす
             UpdateShakeControlPoint();
+            //糸のたるみを動かす
+            UpdatePointHeights();
+            _controlPoints[1].Set(_controlPoints[1].x, _pointHeights[1], _controlPoints[1].z);
             //動きのノイズを減らす
             UpdateMovingAverage();
-
-            float distance = Vector3.Distance(new Vector3(_start.x, 0, _start.z), new Vector3(_end.x, 0, _end.z));
-            _pointHeights[1] = Mathf.Lerp(-(_start.y - _groundHeight) + -(_end.y - _groundHeight), _start.y + (_end.y - _start.y) / 2f, distance / _playerAttackController.moveRange);
-            _controlPoints[1].Set(_controlPoints[1].x, _pointHeights[1], _controlPoints[1].z);
 
             DrawString();
         }
         else
         {
+            //変数のリセット
             if (_lineRenderer.enabled)
             {
                 _positionBuffer.Clear();
                 _shakeVectorBuffer.Clear();
+                _rawSaggingQueue.Clear();
+                _heightOffset = 1.35f;
+                _previousHeightOffset = 1.35f;
+                _directionFactorRecovery = 0;
+                _directionFactor = 1f;
                 _lineRenderer.enabled = false;
             }
         }
@@ -156,7 +197,7 @@ public class StringLinerSimple : MonoBehaviour
             _controlPoints[1] = _positionBuffer.Dequeue();
         }
 
-        _positionBuffer.Enqueue(_start + (_end - _start) / 2f);
+        _positionBuffer.Enqueue(_midPoint);
     }
 
     /// <summary>
@@ -169,7 +210,7 @@ public class StringLinerSimple : MonoBehaviour
             _controlPoints[1] -= _shakeVectorBuffer.Dequeue();
         }
 
-        _shakeVectorBuffer.Enqueue((_controlPoints[1] - (_start + (_end - _start) / 2f)) * 0.52f);
+        _shakeVectorBuffer.Enqueue((_controlPoints[1] - (_midPoint)) * 0.52f);
     }
 
     /// <summary>
@@ -184,11 +225,61 @@ public class StringLinerSimple : MonoBehaviour
         _movingAverage[0] = _controlPoints[1];
 
         Vector3 point = new Vector3();
-        for(int i = 0;i < _movingAverage.Length; i++)
+        for (int i = 0; i < _movingAverage.Length; i++)
         {
             point += _movingAverage[i];
         }
         point /= _movingAverage.Length;
         _controlPoints[1] = point;
+    }
+
+    /// <summary>
+    /// 糸のたるみ,縦揺れを計算し、制御点の高さ部分を更新
+    /// </summary>
+    void UpdatePointHeights()
+    {
+        //地面との高さからたるみを計算
+        float rawSagging = (_start.y - _groundHeight) + (_end.y - _groundHeight);
+
+        //縦揺れは遅延を少なめに
+        if (_rawSaggingQueue.Count >= (DelayTime / 4) / Time.deltaTime)
+        {
+            _heightOffset = _rawSaggingQueue.Dequeue();
+        }
+        _rawSaggingQueue.Enqueue(rawSagging);
+
+        //フレーム当たりのたるみの変化値
+        float deltaHeightOffset = _heightOffset - _previousHeightOffset;
+        _previousHeightOffset = _heightOffset;
+
+        //offsetが増加したときにたるみを上方向へ
+        //実際のたるみが上方向になったら、糸が徐々に下がり始める
+        if (deltaHeightOffset > 0.01f)
+        {
+            _directionFactor -= deltaHeightOffset;
+            if(_directionFactor > 0)
+            {
+                _directionFactorRecovery = 0;
+            }
+        }
+        else
+        {
+            if (_directionFactor < 1f)
+            {
+                _directionFactorRecovery += 0.049f * Time.deltaTime;
+                _directionFactor += _directionFactorRecovery;
+            }
+            else
+            {
+                _directionFactorRecovery = 0;
+            }
+        }
+
+        //くまとの距離に応じてたるみを少なくする
+        float distance = Vector3.Distance(new Vector3(_start.x, 0, _start.z), new Vector3(_end.x, 0, _end.z));
+        float sagging = Mathf.Lerp(rawSagging, 0, distance / _playerAttackController.moveRange);
+
+        //directionFactorの絶対値が1でその距離の最大たるみ マイナスなら上方向にたるむ
+        _pointHeights[1] = _midPoint.y - sagging * _directionFactor;
     }
 }

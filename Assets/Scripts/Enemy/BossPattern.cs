@@ -18,6 +18,8 @@ public class BossPattern : ScriptableObject
         public float farWeight = 1f;
         [Tooltip("このパターンが終わった隙秒数。マイナスであればrecoverTimeを使う")]
         public float recoverTime = -1f;
+        [Tooltip("一撃目に採用するかどうか")]
+        public bool canUseFirstAttack = false;
     }
 
     [Tooltip("近接と遠方の境界。これより近いとnearWeightを使う")]

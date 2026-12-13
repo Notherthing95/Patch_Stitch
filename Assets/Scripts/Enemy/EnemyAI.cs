@@ -55,8 +55,13 @@ public class EnemyAI : MonoBehaviour
     /// <summary>
     /// 今出しているパターンと、その何発目か（0 = 1発目）
     /// </summary>
-    BossPattern.BossPatternClass _currentPattern;
-    int _patternStep;
+    private BossPattern.BossPatternClass _currentPattern;
+    private int _patternStep;
+
+    /// <summary>
+    /// 初撃を既に出しているか
+    /// </summary>
+    private bool _isFirstAttackDone = false;
 
     /// <summary>
     /// 予備動作秒数
@@ -204,6 +209,8 @@ public class EnemyAI : MonoBehaviour
                     wait = comboWindUpTime;
                 else 
                     wait = windUpTime;
+
+                _isFirstAttackDone = true;  // 予備動作中にtrueにシマショー
 
                 if ((_timer >= wait && IsFacingPlayer()) || _timer >= MaxWindUpTime)
                 {
@@ -418,6 +425,9 @@ public class EnemyAI : MonoBehaviour
         foreach (BossPattern.BossPatternClass pattern in patternSet.patterns)
         {
             if (!CanUsePattern(pattern, distance))
+                continue;
+            // 初撃で使えないパターンは外す
+            if (!_isFirstAttackDone && !pattern.canUseFirstAttack)
                 continue;
             usable.Add(pattern);
 

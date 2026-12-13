@@ -162,7 +162,9 @@ public class PlayerAttackController : MonoBehaviour
             CancelAttack();
 
         //ê⁄ínîªíË
-        if (_moveController.IsGround() && _moveController.knockBackTimer < 0)   // í«â¡ êÅÇ¡îÚÇ—íÜÇÕçUåÇïsâ¬Ç…Ç∑ÇÈ
+        if (_moveController.IsGround() && _moveController.knockBackTimer < 0
+            && !PlayerAnimation.IsDodgePlaying() && !PlayerAnimation.IsDownPlaying())
+
         {
             if (_isInCombat && _moveController.knockBackTimer == -1f)
             {

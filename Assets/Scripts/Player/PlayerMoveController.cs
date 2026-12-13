@@ -143,7 +143,6 @@ public class PlayerMoveController : MonoBehaviour
 
             //UŒ‚’†‚Æ‚Á”ò‚Î‚³‚ê’†Aƒ‰ƒCƒtƒ[ƒ‚ÍˆÚ“®•s‰Â + ’Ç‰Á‚Å
             if (!_attackController.isAttacking && !_attackController.isFinalAttacking && knockBackTimer == -1f && !(_playerInfo.PlayerLife == 0)
-            //&& (!PlayerAnimation.IsActionPlaying() || _dodgeTimer >= 0))
             && ((!PlayerAnimation.IsActionPlaying() && !PlayerAnimation.IsDownPlaying() && !PlayerAnimation.IsDodgePlaying())
             || _dodgeTimer >= 0))
             {

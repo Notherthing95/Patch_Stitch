@@ -1979,6 +1979,51 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 13.302826, y: 1.9991196, z: 0.71152216}
   m_Center: {x: 0.7156784, y: -0.0014592165, z: -2.648946}
+--- !u!1 &940261690
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 940261692}
+  - component: {fileID: 940261691}
+  m_Layer: 0
+  m_Name: EffectManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &940261691
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 940261690}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 40e63998402c32941b5953dbd25077c6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EffectManager
+  stitchEffect: {fileID: 2388472470875757071, guid: 99613687df6c52a43844c25320997f2c, type: 3}
+--- !u!4 &940261692
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 940261690}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!4 &941699496 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 532de4d4dbd3d20449f5a5f0a7cb9c6e, type: 3}
@@ -4607,6 +4652,7 @@ SceneRoots:
   - {fileID: 687084248}
   - {fileID: 545944790}
   - {fileID: 1415417678}
+  - {fileID: 940261692}
   - {fileID: 852863332}
   - {fileID: 1839587687}
   - {fileID: 1879912622}

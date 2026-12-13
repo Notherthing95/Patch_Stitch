@@ -1,0 +1,12 @@
+fileFormatVersion: 2
+guid: 40e63998402c32941b5953dbd25077c6
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences:
+  - stitchEffect: {fileID: 2388472470875757071, guid: 99613687df6c52a43844c25320997f2c, type: 3}
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

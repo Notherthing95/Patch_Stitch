@@ -173,7 +173,7 @@
                     "isPartOfComposite": true
                 },
                 {
-                    "name": "Right",
+                    "name": "Left",
                     "id": "090747f8-d265-41d8-aa4b-fd82949f758d",
                     "path": "<Keyboard>/leftArrow",
                     "interactions": "",
@@ -184,7 +184,7 @@
                     "isPartOfComposite": true
                 },
                 {
-                    "name": "Left",
+                    "name": "Right",
                     "id": "3ff4eedd-05cd-461f-972e-a5141b18fb6f",
                     "path": "<Keyboard>/rightArrow",
                     "interactions": "",

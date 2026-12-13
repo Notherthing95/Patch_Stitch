@@ -122,7 +122,7 @@ public class PlayerMoveController : MonoBehaviour
             UpdateKnockBackTimer();
         }
         //回避が入力されたら
-        if (_dodgeAction.WasPressedThisFrame() && _dodgeTimer == -1f && PlayerAnimation.playerState != 7 && knockBackTimer == -1f)
+        if (_dodgeAction.WasPressedThisFrame() && _dodgeTimer == -1f && PlayerAnimation.playerState != 7 && knockBackTimer == -1f && !PlayerAnimation.IsDownPlaying())
         {
             _dodgeTimer = 0;
             isInvincible = true;
@@ -143,7 +143,9 @@ public class PlayerMoveController : MonoBehaviour
 
             //攻撃中と吹っ飛ばされ中、ライフゼロは移動不可 + 追加で
             if (!_attackController.isAttacking && !_attackController.isFinalAttacking && knockBackTimer == -1f && !(_playerInfo.PlayerLife == 0)
-            && (!PlayerAnimation.IsActionPlaying() || _dodgeTimer >= 0))
+            //&& (!PlayerAnimation.IsActionPlaying() || _dodgeTimer >= 0))
+            && ((!PlayerAnimation.IsActionPlaying() && !PlayerAnimation.IsDownPlaying() && !PlayerAnimation.IsDodgePlaying())
+            || _dodgeTimer >= 0))
             {
                 //移動速度の設定
                 SetMoveSpeed();

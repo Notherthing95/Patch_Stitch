@@ -197,11 +197,29 @@ public class PlayerAnimation : MonoBehaviour
 
     }
 
+    // アニメーション確認ゾーン
+
     /// <summary>
     /// 攻撃・玉留めのアニメーション中か（3〜7）
     /// </summary>
     public static bool IsActionPlaying()
     {
         return playerState >= 3 && playerState <= 7;
+    }
+
+    /// <summary>
+    /// 回避中か(12~13)
+    /// </summary>
+    public static bool IsDodgePlaying()
+    {
+        return playerState == 12 || playerState == 13;
+    }
+
+    /// <summary>
+    /// 転ぶ、吹っ飛ぶ、引っ張られる、のけぞり中か
+    /// </summary>
+    public static bool IsDownPlaying()
+    {
+        return playerState >= 8 && playerState <= 11;
     }
 }

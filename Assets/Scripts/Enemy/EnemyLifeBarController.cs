@@ -143,6 +143,9 @@ public class EnemyLifeBarController : MonoBehaviour
 
         //バーと敵の部位をつなぐ線の描画
         DrawLine();
+
+        //バーをカメラ方向に向ける
+        barUI.transform.LookAt(new Vector3(Camera.main.transform.position.x, barUI.transform.position.y, Camera.main.transform.position.z));
     }
 
     /// <summary>

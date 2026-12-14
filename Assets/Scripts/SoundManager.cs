@@ -9,17 +9,27 @@ public class SoundManager : MonoBehaviour
     public static SoundManager playSound { get; private set; }
 
     [Header("ここにStitchingフォルダから自由にSEを入れて試してみよう")]
+    [SerializeField] AudioClip PlayerWalkSE;
+    [SerializeField] AudioClip PlayerDamageSE;
     [SerializeField] AudioClip StitchSE;
     [SerializeField] AudioClip MissStitchSE;
+    [SerializeField] AudioClip TamadomeFinishSE;
+    [SerializeField] AudioClip TamadomeStartSE;
+    [SerializeField] AudioClip PlayerDodgeSE;
+
+
     [SerializeField] AudioClip BossPunchSE;
     [SerializeField] AudioClip BossKickSE;
-    [SerializeField] AudioClip PlayerDamageSE;
-    [SerializeField] AudioClip TamadomeFinishSE;
     [SerializeField] AudioClip BossDamageSE;
-    [SerializeField] AudioClip PlayerWalkSE;
     [SerializeField] AudioClip BossWalkSE;
     [SerializeField] AudioClip BossChargeSE;
-    [SerializeField] AudioClip TamadomeStartSE;
+
+    [SerializeField] AudioClip StageClearSound;
+
+    [SerializeField] AudioClip SelectSE;
+    [SerializeField] AudioClip DecideSE;
+
+
 
 
     [Header("シーン開始時に流すBGM")]
@@ -169,8 +179,23 @@ public class SoundManager : MonoBehaviour
         Play(TamadomeStartSE);
     }
 
+    public void PlayStageClearSound()
+    {
+        Play(StageClearSound);
+    }
+    public void PlaySelectSE()
+    {
+        Play(SelectSE);
+    }
+    public void PlayDecideSE()
+    {
+        Play(DecideSE);
+    }
     
-
+    public void PlayDodgeSE()
+    {
+        Play(PlayerDodgeSE);
+    }
 
 
 }

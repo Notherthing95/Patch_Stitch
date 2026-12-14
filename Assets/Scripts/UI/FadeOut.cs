@@ -1,9 +1,13 @@
 using UnityEngine;
 
+
+/// <summary>
+/// 後でFadeInCanvasと統合したい
+/// </summary>
 public class FadeOut : MonoBehaviour
 {
     [SerializeField] CanvasGroup fadeOutCanvas;
-    private bool _isFadeOut;
+    private bool _startFadeOut;
 
     [Tooltip("フェードアウトにかかる時間")][SerializeField] float FadeOutTime = 2.0f;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -15,7 +19,7 @@ public class FadeOut : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if (_isFadeOut && fadeOutCanvas.alpha < 1)
+        if (_startFadeOut && fadeOutCanvas.alpha < 1)
         {
             fadeOutCanvas.alpha += Time.deltaTime / FadeOutTime;
         }
@@ -23,6 +27,6 @@ public class FadeOut : MonoBehaviour
 
     public void StartFadeOut()
     {
-       _isFadeOut = true;
+       _startFadeOut = true;
     }
 }

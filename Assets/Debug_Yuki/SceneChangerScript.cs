@@ -13,6 +13,7 @@ public class SceneChangerScript : MonoBehaviour
     {
         Debug.Log("フェード開始！");
         StartCoroutine(FadeOut());
+        SoundManager.playSound.PlayDecideSE();
     }
 
     IEnumerator FadeOut()

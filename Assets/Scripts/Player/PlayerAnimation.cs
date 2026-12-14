@@ -180,6 +180,11 @@ public class PlayerAnimation : MonoBehaviour
         SoundManager.playSound.PlayPlayerWalkSE();
     }
 
+    public void PlayDodgeSE()
+    {
+        SoundManager.playSound.PlayDodgeSE();
+    }
+
     void OnDestroy()
     {
         if (_isSlow)

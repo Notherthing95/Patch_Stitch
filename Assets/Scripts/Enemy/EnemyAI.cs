@@ -280,6 +280,7 @@ public class EnemyAI : MonoBehaviour
             case State.Stagger: // よろけ
                 if (bossAnimation.CheckNormalizedAnimation(staggerStateName) || _timer >= MaxStaggerTime)
                 {
+                    bossAnimation.SetAllHitBoxOff();
                     bossAnimation.SetIdle();
                     ChangeState(State.Recover);
                 }
@@ -488,7 +489,7 @@ public class EnemyAI : MonoBehaviour
         _currentPattern = null;
 
         if (_current != null)
-            bossAnimation.SetHitBoxOff(_current.animationState);   // 攻撃の途中なら当たり判定を消す
+            bossAnimation.SetAllHitBoxOff();  // 攻撃の途中なら当たり判定を消す
         bossAnimation.bossState = StaggerAnimationState;
         ChangeState(State.Stagger);
     }

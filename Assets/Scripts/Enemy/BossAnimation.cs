@@ -96,6 +96,20 @@ public class BossAnimation : MonoBehaviour
             body.hitBox.SetActive(false);       // 突進(部位関係無い攻撃)
     }
 
+    /// <summary>
+    /// 全ての攻撃の当たり判定を消す
+    /// </summary>
+    public void SetAllHitBoxOff()
+    {
+        foreach (Body body in AnimationBody)
+        {
+            if (body.bodyInfo != null)
+                body.bodyInfo.SetHitboxOff();
+            if (body.hitBox != null)
+                body.hitBox.SetActive(false);
+        }
+    }
+
     public void PlayPunchSE()
     {
         SoundManager.playSound.PlayBossPunchSE();

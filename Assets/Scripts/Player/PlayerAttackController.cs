@@ -148,6 +148,10 @@ public class PlayerAttackController : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        // 静止中の攻撃を受け付けない
+        if (Time.timeScale == 0f)
+            return;
+
         //円形の当たり判定の中心と４端の描画
         Debug.DrawRay(transform.position - transform.forward.normalized * rayOriginOffset, transform.forward * attackReach + transform.forward * attackRange, Color.red);
         Debug.DrawRay(transform.position + transform.right.normalized * attackRange - transform.forward.normalized * rayOriginOffset, transform.forward * attackReach, Color.red);
@@ -307,6 +311,19 @@ public class PlayerAttackController : MonoBehaviour
     {
         if (!_isInCombat) return;   // 玉留め中に吹っ飛ばされて糸が切れたらエラーになるので追加しました
         _bodyInfo.Finish();
+
+
+        if (EffectManager.SpawnEffect != null)
+        {
+            Vector3 finishPosition = attackPoint.transform.position;
+
+            // 玉留めしたらSparcleを出す
+            EffectManager.SpawnEffect.SpawnFinish(finishPosition);
+
+            // 部位を治し切ったらSparcleを重ねる
+            if (_bodyInfo.Life <= 0)
+                EffectManager.SpawnEffect.SpawnSparkle(finishPosition);
+        }
 
         // (追加)ヒットストップ(玉留めなので少し長め)
         if (HitStop.instance != null)

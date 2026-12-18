@@ -186,6 +186,7 @@ public class PlayerAttackController : MonoBehaviour
                 if (!isAttacking)
                 {
                     isAttacking = true;
+                    LogManager.WriteLog("プレイヤーの攻撃", null);
                     _playerAnimation.PlayAttack(_attackCount);
                     SoundManager.playSound.PlayAttackSE();
                     Invoke(nameof(Attack), attackDelayTimes[_attackCount]);
@@ -287,6 +288,8 @@ public class PlayerAttackController : MonoBehaviour
         Physics.SphereCast(transform.position - transform.forward.normalized * rayOriginOffset, attackRange, transform.forward, out _hit, attackReach, _enemyLayer);
         if (_hit.collider != null)
         {
+            LogManager.WriteLog("当たった", null);
+
             if (!_isInCombat)
             {
                 StartCombat();
@@ -312,6 +315,8 @@ public class PlayerAttackController : MonoBehaviour
         if (!_isInCombat) return;   // 玉留め中に吹っ飛ばされて糸が切れたらエラーになるので追加しました
         _bodyInfo.Finish();
 
+
+        LogManager.WriteLog("玉留め", null);
 
         if (EffectManager.SpawnEffect != null)
         {

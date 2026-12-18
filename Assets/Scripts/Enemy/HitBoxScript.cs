@@ -31,6 +31,7 @@ public class HitBoxScript : MonoBehaviour
             PlayerMoveController playerMoveController = other.gameObject.GetComponent<PlayerMoveController>();
             if (playerMoveController != null)
             {
+                LogManager.WriteLog("çUåÇÇãÚÇÁÇ¡ÇΩ", gameObject.name);
                 playerMoveController.OnKnockBack(gameObject.transform, power);
                 
                 PlayerInfo playerinfo = other.GetComponent<PlayerInfo>();

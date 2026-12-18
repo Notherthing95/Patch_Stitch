@@ -49,6 +49,7 @@ public class BodyInfo : MonoBehaviour
         {
             _checkFlag = true;
             enemyInfo.bodyRepaired();
+            LogManager.WriteLog("’¼‚µ‚½", gameObject.name);
             gameObject.layer = 0;
             
         }

@@ -210,12 +210,14 @@ public class EnemyAI : MonoBehaviour
                 else 
                     wait = windUpTime;
 
-                _isFirstAttackDone = true;  // 予備動作中にtrueにシマショー
+
 
                 if ((_timer >= wait && IsFacingPlayer()) || _timer >= MaxWindUpTime)
                 {
                     bossAnimation.bossState = _current.animationState;
-                    _current.readyTime = Time.time + _current.cooldown;   // ←追加
+                    _current.readyTime = Time.time + _current.cooldown;
+                    _isFirstAttackDone = true;  // 予備動作中にtrueにシマショー
+                    LogManager.WriteLog("boss_attack", _current.name);
                     ChangeState(State.Attack);
                 }
                 break;
@@ -254,6 +256,7 @@ public class EnemyAI : MonoBehaviour
                         _current = next;
                         _current.readyTime = Time.time + _current.cooldown;
                         bossAnimation.bossState = _current.animationState;
+                        LogManager.WriteLog("boss_attack", _current.name);
                         ChangeState(State.Attack);
                     }
                     else
@@ -457,6 +460,7 @@ public class EnemyAI : MonoBehaviour
             if (r < 0f)
                 return pattern;
         }
+
         return pool[pool.Count - 1];
     }
 

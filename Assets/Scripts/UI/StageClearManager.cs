@@ -34,6 +34,8 @@ public class StageClearManager : MonoBehaviour
 
         SoundManager.playSound.FadeOutBGM(waitTime);
         Invoke(nameof(LoadNextScene), waitTime);
+
+        LogManager.WriteLog("ÉNÉäÉA", null);
     }
 
     void LoadNextScene()

@@ -26,6 +26,7 @@ public class GameOverManager : MonoBehaviour
         Invoke(nameof(Restart), 2f);      // 2•bŒã‚ÉRestart()‚ðŒÄ‚Ô
         GameOverText.SetActive(true);
         fadeOut.StartFadeOut();
+        LogManager.WriteLog("GAME OVER", null);
     }
 
     void Restart()

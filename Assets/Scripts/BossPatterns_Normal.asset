@@ -18,7 +18,7 @@ MonoBehaviour:
     attackNames:
     - "\u53F3\u30D1\u30F3\u30C1"
     - "\u5DE6\u30D1\u30F3\u30C1"
-    nearWeight: 3
+    nearWeight: 2
     farWeight: 0
     recoverTime: 1.5
     canUseFirstAttack: 0
@@ -26,7 +26,7 @@ MonoBehaviour:
     attackNames:
     - "\u5DE6\u30D1\u30F3\u30C1"
     - "\u53F3\u30D1\u30F3\u30C1"
-    nearWeight: 3
+    nearWeight: 2
     farWeight: 0
     recoverTime: 1.5
     canUseFirstAttack: 0

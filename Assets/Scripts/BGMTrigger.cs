@@ -14,5 +14,6 @@ public class BGMTrigger : MonoBehaviour
 
         _isPlayed = true;
         SoundManager.playSound.PlayBGM(BGM, fadeInTime);
+        LogManager.WriteLog("ボス戦スタート",null);
     }
 }

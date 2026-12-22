@@ -2,7 +2,8 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 
 /// <summary>
-/// プレイヤーの攻撃及び移動範囲制限のスクリプト 攻撃点と移動範囲を外部から参照できます
+/// プレイヤーの攻撃及び移動範囲制限のスクリプト<br/>
+/// 攻撃点と移動範囲、攻撃状態を外部から参照できます
 /// </summary>
 public class PlayerAttackController : MonoBehaviour
 {
@@ -24,7 +25,7 @@ public class PlayerAttackController : MonoBehaviour
     /// <summary>
     /// 攻撃コンボの回数
     /// </summary>
-    int _attackCount;
+    int _attackComboCount;
 
     /// <summary>
     /// 玉留め攻撃モーションが決まるまでの遅延時間
@@ -108,6 +109,17 @@ public class PlayerAttackController : MonoBehaviour
     float _finalAttackTimer;
 
     /// <summary>
+    /// 攻撃コンボをリセットするまでの時間
+    /// </summary>
+    [Header("攻撃コンボをリセットするまでの時間")]
+    [SerializeField] float comboResetTime = 1f;
+
+    /// <summary>
+    /// 最後に攻撃してから現在経った時間 0で開始 -1で停止
+    /// </summary>
+    float _comboTimer = -1f;
+
+    /// <summary>
     /// プレイヤーの最大行動範囲(糸の最大距離) 敵の部位から取得
     /// </summary>
     float _maxMoveRange;
@@ -170,6 +182,7 @@ public class PlayerAttackController : MonoBehaviour
         {
             if (_isInCombat && _moveController.knockBackTimer == -1f)
             {
+                //絶対に切れない数値
                 _spring.breakForce = 10000f;
             }
             //攻撃を入力した時
@@ -187,9 +200,9 @@ public class PlayerAttackController : MonoBehaviour
                 {
                     isAttacking = true;
                     LogManager.WriteLog("プレイヤーの攻撃", null);
-                    _playerAnimation.PlayAttack(_attackCount);
+                    _playerAnimation.PlayAttack(_attackComboCount);
                     SoundManager.playSound.PlayAttackSE();
-                    Invoke(nameof(Attack), attackDelayTimes[_attackCount]);
+                    Invoke(nameof(Attack), attackDelayTimes[_attackComboCount]);
                 }
             }
         }
@@ -205,6 +218,11 @@ public class PlayerAttackController : MonoBehaviour
         {
             UpdateAttackTimer();
         }
+        else if (_comboTimer >= 0)
+        {
+            UpdateComboTimer();
+        }
+
         if (_isInCombat)
         {
             _spring.connectedAnchor = attackPoint.transform.position;
@@ -359,15 +377,19 @@ public class PlayerAttackController : MonoBehaviour
     {
         _attackTimer += Time.deltaTime;
 
-        if (_attackTimer >= attckDuration + attackDelayTimes[_attackCount])
+        if (_attackTimer >= attckDuration + attackDelayTimes[_attackComboCount])
         {
             isAttacking = false;
             _attackTimer = 0;
-            _attackCount++;
-            _attackCount %= 4;
+            _attackComboCount++;
+            _attackComboCount %= 4;
+            _comboTimer = 0;
         }
     }
 
+    /// <summary>
+    /// 玉留め攻撃してからの時間を更新して、Duration以上なら状態をfalseにする
+    /// </summary>
     void UpdateFinalAttackTimer()
     {
         _finalAttackTimer += Time.deltaTime;
@@ -376,6 +398,20 @@ public class PlayerAttackController : MonoBehaviour
         {
             isFinalAttacking = false;
             _finalAttackTimer = 0;
+        }
+    }
+
+    /// <summary>
+    /// 最後に攻撃してからの時間を更新して。Time以上ならコンボをリセットする
+    /// </summary>
+    void UpdateComboTimer()
+    {
+        _comboTimer += Time.deltaTime;
+
+        if (_comboTimer >= comboResetTime)
+        {
+            _comboTimer = -1f;
+            _attackComboCount = 0;
         }
     }
 

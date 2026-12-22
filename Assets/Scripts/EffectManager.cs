@@ -1,5 +1,9 @@
 using UnityEngine;
 
+/// <summary>
+/// エフェクトの管理、呼び出しをするスクリプト<br/>
+/// インスタンス化しなくても外部から呼び出し可能
+/// </summary>
 public class EffectManager : MonoBehaviour
 {
     public static EffectManager SpawnEffect {  get; private set; }
@@ -18,15 +22,21 @@ public class EffectManager : MonoBehaviour
         SpawnEffect = this;
     }
 
-    public  void SpawnStitchEffect(Transform transform)
+    /// <summary>
+    /// 縫ったエフェクトを出す<br/>
+    /// playerTransformの場所と回転に合わせる<br/>
+    /// エフェクトの向きをランダムで変化させる
+    /// </summary>
+    /// <param name="playerTransform"></param>
+    public void SpawnStitchEffect(Transform playerTransform)
     {
         const float PlayTime = 0.5f;
 
         GameObject effect = Instantiate(stitchEffect);
         Destroy(effect, PlayTime);
 
-        effect.transform.position = transform.position;
-        effect.transform.rotation = transform.rotation;
+        effect.transform.position = playerTransform.position;
+        effect.transform.rotation = playerTransform.rotation;
 
         //0か1を返す
         int flip = Random.Range(0, 2);

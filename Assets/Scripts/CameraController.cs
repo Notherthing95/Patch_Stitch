@@ -2,7 +2,8 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 
 /// <summary>
-/// カメラ制御のスクリプト 感度と反転を外部から変更できます
+/// カメラ制御のスクリプト<br/>
+/// 感度と反転を外部から変更できます
 /// </summary>
 public class CameraController : MonoBehaviour
 {

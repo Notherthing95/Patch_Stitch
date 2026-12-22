@@ -254,7 +254,7 @@ public class StringLinerSimple : MonoBehaviour
 
         //offsetが増加したときにたるみを上方向へ
         //実際のたるみが上方向になったら、糸が徐々に下がり始める
-        if (deltaHeightOffset > 0.01f)
+        if (deltaHeightOffset > 1.8f * Time.deltaTime)
         {
             _directionFactor -= deltaHeightOffset;
             if(_directionFactor > 0)
@@ -273,6 +273,16 @@ public class StringLinerSimple : MonoBehaviour
             {
                 _directionFactorRecovery = 0;
             }
+        }
+
+        //directionFactorの絶対値が1より大きくにならないように
+        if (_directionFactor <= -1f)
+        {
+            _directionFactor = -1f;
+        }
+        if(_directionFactor >= 1f)
+        {
+            _directionFactor = 1f;
         }
 
         //くまとの距離に応じてたるみを少なくする

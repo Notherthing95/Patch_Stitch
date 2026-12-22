@@ -2,7 +2,8 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 
 /// <summary>
-/// プレイヤー移動の制御のスクリプト 接地判定とノックバックの関数を外部から呼べます
+/// プレイヤー移動の制御のスクリプト<br/>
+/// 接地判定とノックバックの関数を外部から呼べます
 /// </summary>
 public class PlayerMoveController : MonoBehaviour
 {
@@ -144,7 +145,7 @@ public class PlayerMoveController : MonoBehaviour
             UpdateKnockBackTimer();
         }
         //回避が入力されたら
-        if (_dodgeAction.WasPressedThisFrame() && _dodgeTimer == -1f && PlayerAnimation.playerState != 7 && knockBackTimer == -1f && !PlayerAnimation.IsDownPlaying())
+        if (_dodgeAction.WasPressedThisFrame() && _dodgeTimer == -1f && !_attackController.isAttacking && PlayerAnimation.playerState != 7 && knockBackTimer == -1f && !PlayerAnimation.IsDownPlaying())
         {
             if (_dodgeCoolTimeTimer == -1f)
             {
@@ -166,13 +167,14 @@ public class PlayerMoveController : MonoBehaviour
     {
         _readVector = _moveAction.ReadValue<Vector2>();
 
-
-
         //接地しているか
         if (IsGround())
         {
             //プレイヤーが停止するのを早める
             _playerRigidbody.linearDamping = DampingValue;
+
+            //移動する方向ベクトルの計算
+            CalculationMoveVector();
 
             //攻撃中と吹っ飛ばされ中、ライフゼロは移動不可 + 追加で
             if (!_attackController.isAttacking && !_attackController.isFinalAttacking && knockBackTimer == -1f && !(_playerInfo.PlayerLife == 0)
@@ -181,12 +183,6 @@ public class PlayerMoveController : MonoBehaviour
             {
                 //移動速度の設定
                 SetMoveSpeed();
-
-                //移動する方向ベクトルの計算 回避中は方向転換不可
-                if (_dodgeTimer == -1f)
-                {
-                    CalculationMoveVector();
-                }
 
                 //入力があればプレイヤーを移動させる
                 if (_readVector.magnitude > 0.1f)
@@ -222,11 +218,6 @@ public class PlayerMoveController : MonoBehaviour
 
         if (_dodgeTimer >= 0)
         {
-            //入力が無ければ前方に
-            if (_moveVector == Vector3.zero)
-            {
-                _moveVector = transform.forward.normalized;
-            }
             _moveSpeed = Mathf.Lerp(dodgeSpeed, dashSpeed, _dodgeTimer / dodgeDuration);
             PlayerAnimation.playerState = 12;
             Debug.Log("State: 12");
@@ -248,13 +239,20 @@ public class PlayerMoveController : MonoBehaviour
     }
 
     /// <summary>
-    /// 移動する方向ベクトルの計算 y方向は0
+    /// 移動する方向ベクトルの計算 y方向は0  回避中は方向転換不可
     /// </summary>
     void CalculationMoveVector()
     {
-        Vector3 cForward = new Vector3(Camera.main.transform.forward.x, 0, Camera.main.transform.forward.z).normalized;
-        Vector3 cRight = new Vector3(Camera.main.transform.right.x, 0, Camera.main.transform.right.z).normalized;
-        _moveVector = (_readVector.y * cForward + _readVector.x * cRight).normalized;
+        if (_dodgeTimer == -1f)
+        {
+            Vector3 cForward = new Vector3(Camera.main.transform.forward.x, 0, Camera.main.transform.forward.z).normalized;
+            Vector3 cRight = new Vector3(Camera.main.transform.right.x, 0, Camera.main.transform.right.z).normalized;
+            _moveVector = (_readVector.y * cForward + _readVector.x * cRight).normalized;
+        }
+        else if (_moveVector == Vector3.zero)
+        {
+            _moveVector = transform.forward.normalized;
+        }
     }
 
     /// <summary>

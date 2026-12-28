@@ -13,4 +13,32 @@ MonoBehaviour:
   m_Name: BossPattern_Easy
   m_EditorClassIdentifier: Assembly-CSharp::BossPattern
   nearDistance: 4
-  patterns: []
+  patterns:
+  - name: "\u53F3\u30AD\u30C3\u30AF"
+    attackNames:
+    - "\u53F3\u30AD\u30C3\u30AF"
+    nearWeight: 3
+    farWeight: 1
+    recoverTime: -1
+    canUseFirstAttack: 1
+  - name: "\u5DE6\u30AD\u30C3\u30AF"
+    attackNames:
+    - "\u5DE6\u30AD\u30C3\u30AF"
+    nearWeight: 3
+    farWeight: 1
+    recoverTime: -1
+    canUseFirstAttack: 1
+  - name: "\u5DE6\u30D1\u30F3\u30C1"
+    attackNames:
+    - "\u5DE6\u30D1\u30F3\u30C1"
+    nearWeight: 1
+    farWeight: 0
+    recoverTime: -1
+    canUseFirstAttack: 1
+  - name: "\u53F3\u30D1\u30F3\u30C1"
+    attackNames:
+    - "\u53F3\u30D1\u30F3\u30C1"
+    nearWeight: 1
+    farWeight: 0
+    recoverTime: -1
+    canUseFirstAttack: 1

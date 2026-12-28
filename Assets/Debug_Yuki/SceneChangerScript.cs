@@ -9,6 +9,12 @@ public class SceneChangerScript : MonoBehaviour
     public float fadeDuration = 1.5f;
     [SerializeField] string SceneName = "Debug_Yuki";   // 追加
 
+    public void StartStage(string stageName)
+    {
+        SceneName = stageName;
+        StartGame();
+    }
+
     public void StartGame()
     {
         Debug.Log("フェード開始！");
@@ -38,4 +44,6 @@ public class SceneChangerScript : MonoBehaviour
         Debug.Log("シーン切り替え！");
         SceneManager.LoadScene(SceneName);  // 変更（Inspector上で飛びたいシーンを弄れるようにしました）
     }
+
+
 }

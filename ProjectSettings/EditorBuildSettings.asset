@@ -12,8 +12,14 @@ EditorBuildSettings:
     path: Assets/Scenes/TitleScene.unity
     guid: a5eb87d4d395b7c4a84a407cb721461b
   - enabled: 1
-    path: Assets/Scenes/Stage1.unity
+    path: Assets/Scenes/Stage1_Easy.unity
+    guid: a43da7d921a291f4ba1c7d047a936fad
+  - enabled: 1
+    path: Assets/Scenes/Stage1_Middle.unity
     guid: c18675aa86716124da93bd7b28f5336d
+  - enabled: 1
+    path: Assets/Scenes/Stage1_Hard.unity
+    guid: 563ff447b0f964d439241dbb44b0ad17
   - enabled: 1
     path: Assets/Debug_Yuki/TitleScene_Yuki.unity
     guid: aaa38528f9029bb42814b2cff8971f56

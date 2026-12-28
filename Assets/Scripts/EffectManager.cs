@@ -11,6 +11,8 @@ public class EffectManager : MonoBehaviour
     [SerializeField] GameObject stitchEffect;
     [SerializeField] GameObject sparkleEffect;
     [SerializeField] GameObject finishSparkleEffect;
+    [SerializeField] GameObject attackDirtEffect;
+    [SerializeField] GameObject walkDirtEffect;
 
     [Tooltip("縫ったエフェクトが消えるまでにかかる秒数")]
     [SerializeField] float sparkleTime = 1f;
@@ -61,6 +63,24 @@ public class EffectManager : MonoBehaviour
     public void SpawnSparkle(Vector3 position)
     {
         Spawn(sparkleEffect, position, sparkleTime);
+    }
+
+    /// <summary>
+    /// 攻撃した地面に激しい土埃を出す
+    /// </summary>
+    public void SpawnAttackDirtEffect(Vector3 position)
+    {
+        const float PlayTime = 1f;
+        Spawn(attackDirtEffect,position,PlayTime);
+    }
+
+    /// <summary>
+    /// 歩いた地面に土埃を出す
+    /// </summary>
+    public void SpawnWalkDirtEffect(Vector3 position)
+    {
+        const float PlayTime = 0.5f;
+        Spawn(walkDirtEffect,position,PlayTime);
     }
 
     /// <summary>

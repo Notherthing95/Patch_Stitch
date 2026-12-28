@@ -2259,8 +2259,10 @@ MonoBehaviour:
   stitchEffect: {fileID: 2388472470875757071, guid: 99613687df6c52a43844c25320997f2c, type: 3}
   sparkleEffect: {fileID: 722141973783620767, guid: 50ae2c0b60a9dd5469241b16b6e346f2, type: 3}
   finishSparkleEffect: {fileID: 722141973783620767, guid: 2b8cdb91a5454f74f9bdb527b6f9a8f1, type: 3}
+  attackDirtEffect: {fileID: 6113307693749066400, guid: 05781a7555295ee4c8aa72e51d27d41f, type: 3}
+  walkDirtEffect: {fileID: 1918512489493796976, guid: 4c7079d6ef296db4098556021911b7ed, type: 3}
   sparkleTime: 1.2
-  finishSparkleTime: 1
+  finishSparkleTime: 2
 --- !u!4 &940261692
 Transform:
   m_ObjectHideFlags: 0

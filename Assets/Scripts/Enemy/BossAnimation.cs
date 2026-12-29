@@ -43,6 +43,10 @@ public class BossAnimation : MonoBehaviour
 
     [SerializeField] EnemyAI enemyAI;
 
+    [Header("土ぼこりを出す左右の足の位置")]
+    [SerializeField] Transform leftFoot;
+    [SerializeField] Transform rightFoot;
+
     // Update is called once per frame
     void Update()
     {
@@ -81,6 +85,17 @@ public class BossAnimation : MonoBehaviour
         else if (body.hitBox != null)
             body.hitBox.SetActive(true);       // 突進(部位関係無い攻撃)
 
+        if(EffectManager.SpawnEffect != null)
+        {
+            Vector3 attackPosition = transform.position;
+            if (body.bodyInfo != null)
+                attackPosition = body.bodyInfo.transform.position;
+            else if (body.hitBox != null)
+                attackPosition = body.hitBox.transform.position;
+
+            EffectManager.SpawnEffect.SpawnAttackDirtEffect(OnGroundPosition(attackPosition));
+        }
+
         // よろけ耐性解除
         if (enemyAI != null)
             enemyAI.OnAttackFired();
@@ -109,6 +124,13 @@ public class BossAnimation : MonoBehaviour
         }
     }
 
+    Vector3 OnGroundPosition(Vector3 position)
+    {
+        if (enemyAI != null)
+            position.y = enemyAI.transform.position.y;
+        return position;
+    }
+
     public void PlayPunchSE()
     {
         SoundManager.playSound.PlayBossPunchSE();
@@ -132,6 +154,15 @@ public class BossAnimation : MonoBehaviour
     public void PlayWalkSE()
     {
         SoundManager.playSound.PlayBossWalkSE();
+
+        if (EffectManager.SpawnEffect == null || leftFoot == null || rightFoot == null)
+            return;
+
+        Transform foot = leftFoot;
+        if (rightFoot.position.y < leftFoot.position.y)
+            foot = rightFoot;
+
+        EffectManager.SpawnEffect.SpawnWalkDirtEffect(OnGroundPosition(foot.position));
     }
 
     /// <summary>

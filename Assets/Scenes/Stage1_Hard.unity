@@ -1296,6 +1296,10 @@ PrefabInstance:
       value: 30
       objectReference: {fileID: 0}
     - target: {fileID: 8497788714517613589, guid: c94d39667c52968429f5569e562d3d24, type: 3}
+      propertyPath: patternSet
+      value: 
+      objectReference: {fileID: 11400000, guid: 97f588806e5701a45b4777fecb2cf7af, type: 2}
+    - target: {fileID: 8497788714517613589, guid: c94d39667c52968429f5569e562d3d24, type: 3}
       propertyPath: trackPlayerRange
       value: 40.5
       objectReference: {fileID: 0}
@@ -2472,6 +2476,8 @@ MonoBehaviour:
   stitchEffect: {fileID: 2388472470875757071, guid: 99613687df6c52a43844c25320997f2c, type: 3}
   sparkleEffect: {fileID: 722141973783620767, guid: 50ae2c0b60a9dd5469241b16b6e346f2, type: 3}
   finishSparkleEffect: {fileID: 722141973783620767, guid: 2b8cdb91a5454f74f9bdb527b6f9a8f1, type: 3}
+  attackDirtEffect: {fileID: 0}
+  walkDirtEffect: {fileID: 0}
   sparkleTime: 1.2
   finishSparkleTime: 1
 --- !u!4 &940261692

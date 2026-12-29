@@ -76,17 +76,27 @@ public class OpeningLine : MonoBehaviour
 
             case _Phase.FadeOut:
                 SetAlpha(lines[_index], 1f - Mathf.Clamp01(_timer / fadeOutTime));
+
+                // 最初のセリフと一緒にフキダシも消す
+                if (_index == 0)
+                    SetAlpha(fukidashi, 1f - Mathf.Clamp01(_timer / fadeOutTime));
+
                 if (_timer >= fadeOutTime)
                 {
                     _index++;
                     if (_index < lines.Length)
                         ChangePhase(_Phase.FadeIn); // 次のセリフ
                     else
-                        ChangePhase(_Phase.FukidashiOut); // 出切ったのでフキダシを消す
+                    {
+                        // 全部出し切った
+                        ChangePhase(_Phase.End);
+                        FadeInCanvas.fadeIn.FadeIn();
+                        gameObject.SetActive(false);
+                    }
                 }
                 break;
             
-            case _Phase.FukidashiOut:
+            case _Phase.FukidashiOut: // いらないから消しても良い
                 SetAlpha(fukidashi, 1f - Mathf.Clamp01(_timer / fadeOutTime));
                 if (_timer >= fadeOutTime)
                 {

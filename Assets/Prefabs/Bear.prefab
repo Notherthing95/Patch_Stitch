@@ -131,6 +131,7 @@ MonoBehaviour:
     dashStateName: 
     cooldown: 0
     comboExitTime: 0.61
+    trackPlayerTime: 0
   - name: "\u5DE6\u30D1\u30F3\u30C1"
     animationState: 2
     stateName: Punch_Left
@@ -142,6 +143,7 @@ MonoBehaviour:
     dashStateName: 
     cooldown: 0
     comboExitTime: 0.59
+    trackPlayerTime: 0
   - name: "\u53F3\u30AD\u30C3\u30AF"
     animationState: 3
     stateName: Kick_Right
@@ -153,6 +155,7 @@ MonoBehaviour:
     dashStateName: 
     cooldown: 0
     comboExitTime: 1
+    trackPlayerTime: 0
   - name: "\u5DE6\u30AD\u30C3\u30AF"
     animationState: 4
     stateName: Kick_Left
@@ -164,6 +167,7 @@ MonoBehaviour:
     dashStateName: 
     cooldown: 0
     comboExitTime: 1
+    trackPlayerTime: 0
   - name: "\u7A81\u9032"
     animationState: 5
     stateName: EndCharge
@@ -176,6 +180,7 @@ MonoBehaviour:
     dashStateName: Charging
     cooldown: 15
     comboExitTime: 1
+    trackPlayerTime: 0
   enemySpeed: 20
   patternSet: {fileID: 11400000, guid: 727e6497e6b41c045bef1f9ac7e751e8, type: 2}
   windUpTime: 0.1
@@ -183,7 +188,7 @@ MonoBehaviour:
   recoverTime: 0.01
   distance: 0
   attackRange: 10
-  trackPlayerRange: 50
+  trackPlayerRange: 40.5
   faceAngle: 15
   staggerStateName: Stagger
 --- !u!114 &-7683050005339724655
@@ -199,7 +204,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyInfo
   Life: 4
-  AfterDefeatEnemy: {fileID: 6081564533691474326, guid: 5bcbb91ac411eac4a8caac6d9b19d5d1, type: 3}
+  AfterDefeatEnemy: {fileID: 8129677222576950505, guid: f02cf19e3dba2084f82ea16d80544461, type: 3}
   bodyInfos:
   - {fileID: 3589976577379773691}
   - {fileID: 5124429505534098935}
@@ -1478,6 +1483,8 @@ MonoBehaviour:
     hitBox: {fileID: 7762254006054222167}
   bossState: 0
   enemyAI: {fileID: 8497788714517613589}
+  leftFoot: {fileID: 7742646371477886130}
+  rightFoot: {fileID: 2982189617094200773}
 --- !u!4 &2982189617094200773 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -5070374576174278851, guid: a076c75a373183c4a8e27a7ca24fe218, type: 3}

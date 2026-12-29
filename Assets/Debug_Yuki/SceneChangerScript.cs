@@ -12,6 +12,7 @@ public class SceneChangerScript : MonoBehaviour
     public void StartStage(string stageName)
     {
         SceneName = stageName;
+        LogManager.WriteLog("Select",stageName);
         StartGame();
     }
 

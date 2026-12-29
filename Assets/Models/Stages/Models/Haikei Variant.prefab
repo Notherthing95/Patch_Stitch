@@ -1,0 +1,59 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1001 &684182521396186925
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 8589017427780086235, guid: 499b0f966a0d0d04583188978a839dbb, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -69.81372
+      objectReference: {fileID: 0}
+    - target: {fileID: 8589017427780086235, guid: 499b0f966a0d0d04583188978a839dbb, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -3.9999666
+      objectReference: {fileID: 0}
+    - target: {fileID: 8589017427780086235, guid: 499b0f966a0d0d04583188978a839dbb, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -60.420937
+      objectReference: {fileID: 0}
+    - target: {fileID: 8589017427780086235, guid: 499b0f966a0d0d04583188978a839dbb, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8589017427780086235, guid: 499b0f966a0d0d04583188978a839dbb, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8589017427780086235, guid: 499b0f966a0d0d04583188978a839dbb, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8589017427780086235, guid: 499b0f966a0d0d04583188978a839dbb, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8589017427780086235, guid: 499b0f966a0d0d04583188978a839dbb, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8589017427780086235, guid: 499b0f966a0d0d04583188978a839dbb, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8589017427780086235, guid: 499b0f966a0d0d04583188978a839dbb, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8969342470429668193, guid: 499b0f966a0d0d04583188978a839dbb, type: 3}
+      propertyPath: m_Name
+      value: Haikei Variant
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 499b0f966a0d0d04583188978a839dbb, type: 3}

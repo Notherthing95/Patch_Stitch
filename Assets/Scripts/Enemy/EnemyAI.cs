@@ -29,6 +29,8 @@ public class EnemyAI : MonoBehaviour
         public float cooldown = 0f;
         [Tooltip("コンボの際、アニメーションのどこで次のモーションへ移行するか。0~1")]
         [Range(0f, 1f)] public float comboExitTime = 1f;
+        [Tooltip("攻撃が始まってから、プレイヤーを向き続ける秒数")]
+        public float trackPlayerTime = 0f;
 
         /// <summary>
         /// 次に使えるようになる時刻
@@ -62,6 +64,16 @@ public class EnemyAI : MonoBehaviour
     /// 初撃を既に出しているか
     /// </summary>
     private bool _isFirstAttackDone = false;
+
+    /// <summary>
+    /// よろけ耐性
+    /// </summary>
+    private bool _isStaggerGuard = false;
+
+    /// <summary>
+    /// 突進で前に進み始めたか
+    /// </summary>
+    private bool _isDashStarted = false;
 
     /// <summary>
     /// 予備動作秒数
@@ -228,14 +240,21 @@ public class EnemyAI : MonoBehaviour
                 if (_patternStep > 0 && _timer < comboWindUpTime)
                     FacePlayer();
 
+                // 攻撃が始まってからtrackPlayerTimeの時間分プレイヤーを向く
+                if (_timer < _current.trackPlayerTime)
+                    FacePlayer();
+
                 // 突進攻撃の移動
                 if (_current.dashSpeed > 0)
                 {
                     // 進むStateの指定が無いか、指定したStateを再生中のときだけ進む
                     if (string.IsNullOrEmpty(_current.dashStateName) || bossAnimation.IsPlaying(_current.dashStateName))
                     {
+                        _isDashStarted = true;
                         navMeshAgent.Move(transform.forward * _current.dashSpeed * Time.deltaTime);
                     }
+                    else if(!_isDashStarted)
+                        FacePlayer(); // 突進直前までプレイヤーを向く
                 }
 
                 // 次のアニメーションがあるか確認し、あれば早めに切り上げる
@@ -281,9 +300,9 @@ public class EnemyAI : MonoBehaviour
                 break;
 
             case State.Stagger: // よろけ
+                bossAnimation.SetAllHitBoxOff();
                 if (bossAnimation.CheckNormalizedAnimation(staggerStateName) || _timer >= MaxStaggerTime)
                 {
-                    bossAnimation.SetAllHitBoxOff();
                     bossAnimation.SetIdle();
                     ChangeState(State.Recover);
                 }
@@ -299,6 +318,7 @@ public class EnemyAI : MonoBehaviour
     {
         _state = next;
         _timer = 0f;
+        _isDashStarted = false;
         navMeshAgent.isStopped = true; // これが無いと攻撃中に止まらない
     }
 
@@ -490,12 +510,26 @@ public class EnemyAI : MonoBehaviour
     /// </summary>
     public void Stagger()
     {
+        // よろけてからまだ攻撃をしていなければよろけない
+        if (_isStaggerGuard)
+            return;
+        _isStaggerGuard = true;
+
         _currentPattern = null;
 
         if (_current != null)
             bossAnimation.SetAllHitBoxOff();  // 攻撃の途中なら当たり判定を消す
         bossAnimation.bossState = StaggerAnimationState;
         ChangeState(State.Stagger);
+    }
+
+    public void OnAttackFired()
+    {
+        // よろけ中なら無視
+        if (_state == State.Stagger)
+            return;
+
+        _isStaggerGuard = false;
     }
 
 }

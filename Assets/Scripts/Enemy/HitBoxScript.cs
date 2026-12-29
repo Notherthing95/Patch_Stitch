@@ -29,7 +29,7 @@ public class HitBoxScript : MonoBehaviour
         if (other.CompareTag("Player"))
         {
             PlayerMoveController playerMoveController = other.gameObject.GetComponent<PlayerMoveController>();
-            if (playerMoveController != null)
+            if (playerMoveController != null && !playerMoveController.isInvincible)
             {
                 LogManager.WriteLog("çUåÇÇãÚÇÁÇ¡ÇΩ", gameObject.name);
                 playerMoveController.OnKnockBack(gameObject.transform, power);

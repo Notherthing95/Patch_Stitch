@@ -1477,6 +1477,7 @@ MonoBehaviour:
   - bodyInfo: {fileID: 0}
     hitBox: {fileID: 7762254006054222167}
   bossState: 0
+  enemyAI: {fileID: 8497788714517613589}
 --- !u!4 &2982189617094200773 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -5070374576174278851, guid: a076c75a373183c4a8e27a7ca24fe218, type: 3}

@@ -41,12 +41,7 @@ public class BossAnimation : MonoBehaviour
     /// </summary>
     public int bossState = 0;
 
-
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-
-    }
+    [SerializeField] EnemyAI enemyAI;
 
     // Update is called once per frame
     void Update()
@@ -85,6 +80,10 @@ public class BossAnimation : MonoBehaviour
             body.bodyInfo.SetHitboxOn();       // パンチ・キックなど
         else if (body.hitBox != null)
             body.hitBox.SetActive(true);       // 突進(部位関係無い攻撃)
+
+        // よろけ耐性解除
+        if (enemyAI != null)
+            enemyAI.OnAttackFired();
     }
 
     public void SetHitBoxOff(int animationNumber)

@@ -41,7 +41,7 @@ public class PlayerAttackController : MonoBehaviour
     const float SpringValue = 1000f;
     const float DamperValue = 0.2f;
     const float ToleranceValue = 0.0001f;
-    const float BreakForceValue = 200f;
+    const float BreakForceValue = 1f;
 
     /// <summary>
     /// ƒoƒl‚ÌÚ‘±æ‚Å‚ ‚é“G‚Ö‚ÌUŒ‚“_

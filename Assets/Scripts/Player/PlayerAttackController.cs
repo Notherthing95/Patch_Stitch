@@ -12,6 +12,7 @@ public class PlayerAttackController : MonoBehaviour
     PlayerAnimation _playerAnimation;
     PlayerMoveController _moveController;
     BodyInfo _bodyInfo;
+    PlayerAttackTrailManager _playerAttackTrailManager;
 
     int _enemyLayer;
 
@@ -155,6 +156,7 @@ public class PlayerAttackController : MonoBehaviour
         _enemyLayer = LayerMask.GetMask("Enemy");
         _moveController = GetComponent<PlayerMoveController>();
         _playerAnimation = GetComponentInChildren<PlayerAnimation>(); // í«â¡
+        _playerAttackTrailManager = GetComponent<PlayerAttackTrailManager>();
     }
 
     // Update is called once per frame
@@ -201,6 +203,7 @@ public class PlayerAttackController : MonoBehaviour
                     isAttacking = true;
                     LogManager.WriteLog("ÉvÉåÉCÉÑÅ[ÇÃçUåÇ", null);
                     _playerAnimation.PlayAttack(_attackComboCount);
+                    _playerAttackTrailManager.EmitTrails(_attackComboCount);
                     SoundManager.playSound.PlayAttackSE();
                     Invoke(nameof(Attack), attackDelayTimes[_attackComboCount]);
                 }

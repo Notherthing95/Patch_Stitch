@@ -392,9 +392,6 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: f4475f942c7e3b04fa5c7cdf5485cc25, type: 3}
       insertIndex: 1
       addedObject: {fileID: 7247624648406533379}
-    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: f4475f942c7e3b04fa5c7cdf5485cc25, type: 3}
-      insertIndex: 2
-      addedObject: {fileID: 2525624171483586034}
   m_SourcePrefab: {fileID: 100100000, guid: f4475f942c7e3b04fa5c7cdf5485cc25, type: 3}
 --- !u!1 &1586733895568959879 stripped
 GameObject:
@@ -417,19 +414,6 @@ MonoBehaviour:
   slowThrowScale: 0.1
   maxSlowTime: 2
   playerRb: {fileID: 0}
---- !u!114 &2525624171483586034
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1586733895568959879}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 03ee49ce711b8df4b831283871487a13, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::TestPlayerSwitch
-  playerAnimation: {fileID: 7247624648406533379}
 --- !u!4 &2111878981900170045 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: f4475f942c7e3b04fa5c7cdf5485cc25, type: 3}

@@ -36,8 +36,14 @@ public class SoundManager : MonoBehaviour
     [SerializeField] AudioClip startBGM;
     [SerializeField] float startFadeInTime = 1f;
 
-    [Header("BGMの音量")]
-    [SerializeField] float bgmVolume = 0.5f;
+    //[Header("BGMの音量")]
+    //[SerializeField]  float bgmVolume = 0.5f;
+    //SettingManagerの方に上書きされてしまうため、変更
+    public float bgmVolume { get; set; } = 0.5f;
+
+    float _previousBgmVolume = 0.5f; //追加
+
+    public float seVolume { get; set; } //追加
 
     // フェード用
     private bool _isFading;
@@ -64,18 +70,26 @@ public class SoundManager : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if (!_isFading)
-            return;
-
-        _fadeTimer += Time.unscaledDeltaTime;
-        float t = Mathf.Clamp01(_fadeTimer / _fadeTime);    // 値を0から1の範囲に修正する
-        audioSource_BGM.volume = Mathf.Lerp(_fadeFrom, _fadeTo, t);
-
-        if (t >= 1f)
+        if (_isFading)
         {
-            _isFading = false;
-            if (_stopAfterFade)
-                audioSource_BGM.Stop();
+            _fadeTimer += Time.unscaledDeltaTime;
+            float t = Mathf.Clamp01(_fadeTimer / _fadeTime);    // 値を0から1の範囲に修正する
+            audioSource_BGM.volume = Mathf.Lerp(_fadeFrom, _fadeTo, t);
+
+            if (t >= 1f)
+            {
+                _isFading = false;
+                if (_stopAfterFade)
+                    audioSource_BGM.Stop();
+            }
+        }
+        else
+        {   //追加
+            if (_previousBgmVolume != bgmVolume)
+            {
+                audioSource_BGM.volume = bgmVolume;
+            }
+            _previousBgmVolume = bgmVolume;
         }
     }
 
@@ -112,7 +126,7 @@ public class SoundManager : MonoBehaviour
         _stopAfterFade = stopAfter;
         _isFading = true;
 
-        if(time <= 0f)
+        if (time <= 0f)
         {
             audioSource_BGM.volume = to;
             _isFading = false;
@@ -128,6 +142,7 @@ public class SoundManager : MonoBehaviour
     {
         if (clip == null)
             return;
+        audioSource_SE.volume = seVolume;
         audioSource_SE.PlayOneShot(clip);
     }
 
@@ -191,7 +206,7 @@ public class SoundManager : MonoBehaviour
     {
         Play(DecideSE);
     }
-    
+
     public void PlayDodgeSE()
     {
         Play(PlayerDodgeSE);

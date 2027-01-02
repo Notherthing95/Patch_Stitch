@@ -150,6 +150,7 @@ public class PlayerMoveController : MonoBehaviour
             if (_dodgeCoolTimeTimer == -1f)
             {
                 _dodgeTimer = 0;
+                PlayerAnimation.PlayDodge(); // ’Ç‰Á
                 isInvincible = true;
                 if (_dodgeIntervalTimer == -1f)
                 {

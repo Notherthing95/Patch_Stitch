@@ -81,6 +81,11 @@ public class PlayerAnimation : MonoBehaviour
     private bool _isSlow = false;
     private float _slowTimer = 0f;
 
+    /// <summary>
+    /// 再生中の回避モーションを再生し直すか
+    /// </summary>
+    private static bool _isDodgeRestart = false;
+
     [Header("ここにPlayerのRigidbodyを入れる")]
     [SerializeField]Rigidbody playerRb;
 
@@ -95,6 +100,12 @@ public class PlayerAnimation : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        // 回避モーションを再生し直す
+        if (_isDodgeRestart)
+        {
+            _isDodgeRestart = false;
+            m_Animator.Play("P_Dodge_Forward", 0, 0f);
+        }
 
         m_Animator.SetInteger("AnimationTransition", playerState);
         foreach (OneShotState state in OneShotStates)
@@ -227,4 +238,15 @@ public class PlayerAnimation : MonoBehaviour
     {
         return playerState >= 8 && playerState <= 11;
     }
+
+    /// <summary>
+    /// 回避モーションを最初から再生する
+    /// </summary>
+    public static void PlayDodge()
+    {
+        playerState = 12;
+        _isDodgeRestart = true;
+    }
+
+
 }

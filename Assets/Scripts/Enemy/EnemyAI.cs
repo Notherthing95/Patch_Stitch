@@ -98,9 +98,9 @@ public class EnemyAI : MonoBehaviour
     public float distance = 0;
 
     /// <summary>
-    /// ボスがアタックを始めるプレイヤーとの距離
+    /// ボスが攻撃を始めるプレイヤーとの距離
     /// </summary>
-    [Header("ボスの攻撃範囲")] public float attackRange = 10;
+    [Header("ボスが攻撃を始めるプレイヤーとの距離")] public float attackRange = 10;
 
     /// <summary>
     /// ボスがプレイヤーへ移動を始める距離
